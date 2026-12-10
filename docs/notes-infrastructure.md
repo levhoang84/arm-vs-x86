@@ -22,14 +22,14 @@
 
 ### Thông số đối chiếu
 
-| Thuộc tính | `t3.small` | `t4g.small` |
-|---|---|---|
-| Kiến trúc | x86_64 | ARM64 |
-| CPU | 2 vCPU | 2 vCPU |
-| RAM | 2 GiB | 2 GiB |
-| Họ instance | T3 burstable | T4g burstable |
-| CPU baseline | 20% mỗi vCPU | 20% mỗi vCPU |
-| CPU credits kiếm được | 24 credits/giờ | 24 credits/giờ |
+| Thuộc tính               | `t3.small`        | `t4g.small`                |
+| ------------------------ | ----------------- | -------------------------- |
+| Kiến trúc                | x86_64            | ARM64                      |
+| CPU                      | 2 vCPU            | 2 vCPU                     |
+| RAM                      | 2 GiB             | 2 GiB                      |
+| Họ instance              | T3 burstable      | T4g burstable              |
+| CPU baseline             | 20% mỗi vCPU      | 20% mỗi vCPU               |
+| CPU credits kiếm được    | 24 credits/giờ    | 24 credits/giờ             |
 | Vai trò trong thí nghiệm | Máy x86 đối chứng | Máy ARM/Graviton đối chiếu |
 
 Hai instance có cùng vCPU và RAM nhưng khác kiến trúc CPU và nền tảng phần cứng. Vì vậy, kết quả benchmark cần đo cả thời gian xử lý, thông lượng, độ ổn định và mức sử dụng tài nguyên; không kết luận chỉ từ giá hoặc một lần chạy.
@@ -87,14 +87,14 @@ CloudWatch thu thập và hiển thị metrics/logs để theo dõi EC2.
 
 Các metric EC2 cơ bản có thể xem trong namespace `AWS/EC2`:
 
-| Metric | Ý nghĩa |
-|---|---|
-| `CPUUtilization` | Phần trăm CPU đang sử dụng |
-| `NetworkIn` | Số byte nhận qua mạng |
-| `NetworkOut` | Số byte gửi qua mạng |
-| `StatusCheckFailed` | Kết quả kiểm tra trạng thái instance |
-| `CPUCreditBalance` | Số CPU credit còn lại của instance burstable |
-| `CPUCreditUsage` | CPU credit đã tiêu thụ trong khoảng thời gian |
+| Metric              | Ý nghĩa                                       |
+| ------------------- | --------------------------------------------- |
+| `CPUUtilization`    | Phần trăm CPU đang sử dụng                    |
+| `NetworkIn`         | Số byte nhận qua mạng                         |
+| `NetworkOut`        | Số byte gửi qua mạng                          |
+| `StatusCheckFailed` | Kết quả kiểm tra trạng thái instance          |
+| `CPUCreditBalance`  | Số CPU credit còn lại của instance burstable  |
+| `CPUCreditUsage`    | CPU credit đã tiêu thụ trong khoảng thời gian |
 
 Tần suất metric phụ thuộc chế độ monitoring. Basic monitoring thường cung cấp dữ liệu theo chu kỳ 5 phút; detailed monitoring cung cấp chu kỳ 1 phút và có thể phát sinh phí.
 
@@ -123,15 +123,3 @@ Hai instance cần được cấu hình càng giống nhau càng tốt, ngoại 
 - Cùng Security Group, cách truy cập và điều kiện mạng.
 - Cùng chế độ CPU credit và quy trình warm-up/ nghỉ giữa các lần đo.
 - Ghi lại thời gian chạy, request/second, latency, CPU, RAM và CPU credit.
-
-## 7. Tài liệu tham khảo
-
-- [Amazon EC2 T3 Instances](https://aws.amazon.com/ec2/instance-types/t3/)
-- [Amazon EC2 General Purpose Instances – T4g](https://aws.amazon.com/ec2/instance-types/general-purpose/)
-- [T3/T4g Unlimited Mode Pricing](https://aws.amazon.com/ec2/pricing/on-demand/)
-- [Amazon EBS gp3](https://aws.amazon.com/ebs/general-purpose/)
-- [Amazon ECR Pricing](https://aws.amazon.com/ecr/pricing/)
-- [Amazon CloudWatch](https://aws.amazon.com/cloudwatch/)
-- [CloudWatch Agent documentation](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Install-CloudWatch-Agent.html)
-
-> Ghi chú: giá và tính năng có thể thay đổi theo thời điểm, Region và loại tài khoản. Dùng `pricing.md` và AWS Pricing Calculator để chốt chi phí khi triển khai thực tế.

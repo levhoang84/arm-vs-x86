@@ -5,7 +5,6 @@
 - **Đơn vị tiền tệ:** USD
 - **Mô hình EC2:** Linux/Unix, Shared tenancy, On-Demand
 - **Nguồn giá EC2 chính:** màn hình chọn Instance type trong AWS Academy Learner Lab của nhóm, chụp ngày 2026-12-11.
-- **Lưu ý:** giá là mức tham khảo tại thời điểm ghi nhận; xác minh lại bằng AWS Console/Pricing Calculator trước khi triển khai và nộp báo cáo.
 
 ## 1. EC2 On-Demand – t3.small và t4g.small
 
@@ -34,8 +33,6 @@ Công thức:
 - Tỷ lệ thấp hơn: `($0.0040 / $0.0208) × 100 ≈ 19.23%`.
 
 Đây là so sánh giá instance, chưa bao gồm EBS, địa chỉ IPv4, truyền dữ liệu, CloudWatch, thuế hoặc phí CPU credit vượt mức.
-
-**Đối chiếu nguồn:** trang AWS EC2 T3 công khai có thể hiển thị giá làm tròn/khác thời điểm (ví dụ $0.0209/giờ). Với báo cáo thực nghiệm của nhóm, giữ giá đã chụp trực tiếp từ Learner Lab là $0.0208/giờ và đính kèm ảnh minh chứng; nếu giá trong Console thay đổi, cập nhật bảng theo ảnh mới nhất.
 
 ## 2. EBS gp3
 
@@ -77,8 +74,6 @@ URI: `189674884472.dkr.ecr.us-east-1.amazonaws.com/arm-vs-x86-app`
 - Data transfer liên Region hoặc ra Internet có thể phát sinh phí.
 - AWS nêu ưu đãi 500 MB/tháng cho private repository trong một năm đối với khách hàng ECR mới đủ điều kiện; không mặc định rằng tài khoản Learner Lab chắc chắn được hưởng ưu đãi này.
 
-Hiện repository đã tạo nhưng nhóm chưa push image, do đó chưa có dung lượng image để tính storage charge. Sau khi push, ghi nhận dung lượng image thực tế và đối chiếu Billing.
-
 ## 5. CPU Credit – T3/T4g Unlimited
 
 Nếu instance chạy ở chế độ Unlimited và tích lũy surplus CPU credits, AWS có thể tính phí credit vượt mức. Giá Linux được công bố:
@@ -102,32 +97,7 @@ Nếu tính thêm EBS hoặc chi phí hạ tầng khác:
 
 `Cost-per-request = Hourly infrastructure cost / Requests processed per hour`
 
-Khi báo cáo, phải nêu rõ có/không tính EBS, CPU surplus credits, data transfer và các dịch vụ phụ trợ để hai kiến trúc được so sánh trên cùng cơ sở.
-
-## 7. Ví dụ ngân sách cấu hình dự kiến (không phải hóa đơn thực tế)
-
-Giả sử chạy liên tục 730 giờ/tháng, mỗi EC2 có một EBS gp3 20 GiB:
-
-| Hạng mục | t3.small | t4g.small |
-|---|---:|---:|
-| EC2 | $15.18 | $12.26 |
-| EBS gp3 20 GiB | $1.60 | $1.60 |
-| Tổng ước tính cơ bản | **$16.78** | **$13.86** |
-
-Nếu chạy cả hai máy liên tục: khoảng `$30.64/tháng`, chưa gồm S3, ECR, IPv4, CloudWatch, data transfer, CPU surplus credits và thuế. Trong Learner Lab, nên chỉ bật EC2 khi cần thử nghiệm và stop/terminate theo quy trình của nhóm; lưu ý stop EC2 không tự xóa EBS volume.
-
-## 8. Nguồn tham khảo
-
-- [AWS EC2 On-Demand Pricing](https://aws.amazon.com/ec2/pricing/on-demand/)
-- [AWS T3 Instance Pricing/Specifications](https://aws.amazon.com/ec2/instance-types/t3/)
-- [AWS T4g General Purpose Instances](https://aws.amazon.com/ec2/instance-types/general-purpose/)
-- [AWS EBS Pricing](https://aws.amazon.com/ebs/pricing/)
-- [AWS gp3 Volume Details](https://aws.amazon.com/ebs/general-purpose/)
-- [AWS S3 Pricing](https://aws.amazon.com/s3/pricing/)
-- [AWS ECR Pricing](https://aws.amazon.com/ecr/pricing/)
-- [AWS Pricing Calculator](https://calculator.aws/)
-
-## 9. Minh chứng
+## 7. Minh chứng
 
 - `evidence/2026-12-11_pricing-t3-t4g.png` – giá t3.small và t4g.small hiển thị trong Learner Lab.
-- Cập nhật thêm ảnh/bản xuất Pricing Calculator nếu nhóm chốt giá EBS, S3, ECR theo thời điểm nộp báo cáo.
+
