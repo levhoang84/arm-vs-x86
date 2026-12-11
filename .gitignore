@@ -1,6 +1,0 @@
-*.pem
-*.ppk
-.aws/
-credentials
-*.env
-__pycache__/
