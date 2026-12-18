@@ -8,13 +8,14 @@
 #   ./infra/setup.sh check       # kiểm tra danh tính, VPC, subnet, route, IAM
 #   ./infra/setup.sh verify      # xác minh SG, S3, ECR và tags hiện có
 #   HOANG_IP=x.x.x.x VIET_IP=y.y.y.y ./infra/setup.sh sg
-#   BUCKET=arm-vs-x86-hoang-189674884472 ./infra/setup.sh s3
+#   BUCKET=arm-vs-x86-hoang-189674884472 ./infra/setup.sh s3  # verify existing bucket only
 #   ./infra/setup.sh ecr
 #
 # LƯU Ý:
-# - Các lệnh sg/s3/ecr chỉ tạo nếu chưa thấy tài nguyên tương ứng.
+# - sg có thể tạo Security Group nếu chưa thấy; kiểm tra kỹ tài khoản/Region trước khi chạy.
+# - ecr chỉ xác minh repository hiện có, không tự tạo repository thay thế.
+# - s3 chỉ xác minh bucket đã có, tuyệt đối không tự tạo bucket thay thế.
 # - Script không xóa tài nguyên. Kiểm tra kỹ trước khi chạy trong Learner Lab.
-# - S3 bucket name phải duy nhất toàn cầu.
 # - Owner mặc định là Hoang; có thể đặt OWNER=Viet khi cần.
 
 set -euo pipefail
@@ -118,33 +119,27 @@ sg() {
 
 s3() {
   banner
-  if aws s3api head-bucket --bucket "$BUCKET" 2>/dev/null; then
-    echo "Bucket already exists and is accessible: $BUCKET"
-    echo "Skipping create to avoid BucketAlreadyExists/BucketAlreadyOwnedByYou."
-  else
-    aws s3api create-bucket --bucket "$BUCKET" --region "$REGION"
+  echo "Verifying existing bucket only: $BUCKET"
+  if ! aws s3api head-bucket --bucket "$BUCKET"; then
+    echo "Cannot access the existing bucket. Check bucket name, account, Region and IAM permissions."
+    echo "No bucket was created. Resolve access with the team before attempting any create operation."
+    return 1
   fi
 
-  aws s3api put-public-access-block --bucket "$BUCKET" \
-    --public-access-block-configuration \
-    BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true
-  aws s3api put-bucket-tagging --bucket "$BUCKET" \
-    --tagging "TagSet=[{Key=Project,Value=${PROJECT}},{Key=Owner,Value=${OWNER}}]"
   aws s3api get-public-access-block --bucket "$BUCKET"
   aws s3api get-bucket-tagging --bucket "$BUCKET"
+  echo "Verification completed. This function does not create or modify the bucket."
 }
 
 ecr() {
   banner
-  if aws ecr describe-repositories --repository-names "$REPO" >/dev/null 2>&1; then
-    echo "ECR repository already exists: $REPO; skipping create."
-  else
-    aws ecr create-repository --repository-name "$REPO" \
-      --image-scanning-configuration scanOnPush=true \
-      --tags Key=Project,Value="$PROJECT" Key=Owner,Value="$OWNER"
+  echo "Verifying existing ECR repository only: $REPO"
+  if ! aws ecr describe-repositories --repository-names "$REPO" \
+    --query 'repositories[0].repositoryUri' --output text; then
+    echo "Cannot verify repository. Check account, Region and IAM permissions."
+    echo "No repository was created. Resolve access with the team before any create operation."
+    return 1
   fi
-  aws ecr describe-repositories --repository-names "$REPO" \
-    --query 'repositories[0].repositoryUri' --output text
   aws ecr get-login-password --region "$REGION" >/dev/null
   echo "ECR token OK (token not displayed)"
 }

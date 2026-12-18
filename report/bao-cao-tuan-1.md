@@ -77,7 +77,7 @@ Bên cạnh đó, nhóm tra cứu giá On-Demand của hai loại máy chủ tro
 Các mức giá trên được ghi nhận tại thời điểm tra cứu và cần được đối chiếu lại khi triển khai thực tế. Chi phí cuối cùng còn phụ thuộc vào thời gian sử dụng, EBS, lưu trữ và các dịch vụ liên quan.
 
 _Hình 1. Thông tin giá tham khảo của EC2 t3.small và t4g.small._
-![Hình 1. Thông tin giá tham khảo của EC2 t3.small và t4g.small](../evidence/2026-12-11_pricing-t3-t4g.png)
+![Hình 1. Thông tin giá tham khảo của EC2 t3.small và t4g.small](../evidence/week1/2026-12-11_pricing-t3-t4g.png)
 
 ### 2.3. Tìm hiểu Docker Multi-Architecture và Amazon ECR
 
@@ -176,7 +176,7 @@ Nhóm dự kiến sử dụng cùng một Availability Zone cho hai EC2 để h�
 Qua kiểm tra, Default VPC đáp ứng nhu cầu mạng cơ bản của đề tài nên nhóm không tạo thêm VPC mới.
 
 _Hình 3. Thông tin VPC, Subnet và Internet Gateway trong AWS Console._
-![Hình 3. Thông tin VPC, Subnet và Internet Gateway trong AWS Console.](../evidence/2026-12-10_network-check.png)
+![Hình 3. Thông tin VPC, Subnet và Internet Gateway trong AWS Console.](../evidence/week1/2026-12-10_network-check.png)
 
 ### 2.7. Tạo và cấu hình Security Group
 
@@ -202,7 +202,7 @@ Các quy tắc được giới hạn theo địa chỉ IP của thành viên nh�
 Việc giới hạn nguồn truy cập giúp tăng cường bảo mật và tránh mở các cổng dịch vụ không cần thiết ra Internet.
 
 _Hình 4. Security Group arm-vs-x86-sg và các quy tắc inbound._
-![Hình 4. Security Group arm-vs-x86-sg và các quy tắc inbound.](../evidence/2026-12-11_sg-console_inbound-rules.png)
+![Hình 4. Security Group arm-vs-x86-sg và các quy tắc inbound.](../evidence/week1/2026-12-11_sg-console_inbound-rules.png)
 
 ### 2.8. Kiểm tra quyền IAM LabRole và LabInstanceProfile
 
@@ -219,7 +219,7 @@ Nhóm đã kiểm tra thông tin LabRole, Instance Profile và ghi nhận các t
 Quyền truy cập thực tế còn phụ thuộc vào policy do Learner Lab cung cấp. Khi gặp lỗi AccessDenied, nhóm sẽ ghi nhận lỗi và xử lý theo quyền được cấp, không tự ý tạo hoặc sửa IAM Role.
 
 _Hình 5. Thông tin LabRole và LabInstanceProfile._
-![Hình 5.  Thông tin LabRole và LabInstanceProfile.](../evidence/2026-12-10_iam-check.png)
+![Hình 5.  Thông tin LabRole và LabInstanceProfile.](../evidence/week1/2026-12-10_iam-check.png)
 
 ### 2.9. Tạo và kiểm tra Amazon S3
 
@@ -248,7 +248,7 @@ Sau khi kiểm tra, tệp thử nghiệm đã được xóa và bucket không c�
 Việc sử dụng S3 giúp nhóm có thể lưu trữ và quản lý kết quả thực nghiệm tập trung trong các tuần tiếp theo.
 
 _Hình 6. S3 bucket của dự án và cấu hình Block Public Access._
-![Hình 6.  S3 bucket của dự án và cấu hình Block Public Access.](../evidence/2026-12-11_s3-create.png)
+![Hình 6.  S3 bucket của dự án và cấu hình Block Public Access.](../evidence/week1/2026-12-11_s3-create.png)
 
 ### 2.10. Tạo và kiểm tra Amazon ECR Repository
 
@@ -286,7 +286,7 @@ Nhóm xác nhận lệnh lấy ECR authentication token hoạt động. Token kh
 Việc build và push Docker image sẽ được thực hiện trong tuần 2.
 
 _Hình 7. ECR Repository arm-vs-x86-app trong AWS Console._
-![Hình 7.  ECR Repository arm-vs-x86-app trong AWS Console.](../evidence/2026-12-11_ecr-repo.png)
+![Hình 7.  ECR Repository arm-vs-x86-app trong AWS Console.](../evidence/week1/2026-12-11_ecr-repo.png)
 
 ### 2.11. Gắn tag và quản lý tài nguyên
 
@@ -309,7 +309,7 @@ Nhóm sử dụng AWS Resource Groups Tagging API để kiểm tra các tài ngu
 Việc gắn tag giúp nhóm dễ dàng tìm kiếm, kiểm tra và quản lý tài nguyên, đồng thời hỗ trợ quá trình dọn dẹp sau mỗi buổi thực hành.
 
 _Hình 8. Kết quả kiểm tra tag Project=arm-vs-x86 trên AWS._
-![Hình 8. Kết quả kiểm tra tag Project=arm-vs-x86 trên AWS.](../evidence/2026-12-11_tags-check.png)
+![Hình 8. Kết quả kiểm tra tag Project=arm-vs-x86 trên AWS.](../evidence/week1/2026-12-11_tags-check.png)
 
 ### 2.12. Chuẩn bị tài liệu và cấu trúc dự án
 

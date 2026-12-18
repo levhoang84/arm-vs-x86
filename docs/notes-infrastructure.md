@@ -2,8 +2,27 @@
 
 - **Dự án:** `arm-vs-x86`
 - **Region:** `us-east-1` (US East – N. Virginia)
-- **Ngày biên soạn:** 2026-12-11
+- **Ngày cập nhật:** 2026-12-18
 - **Mục đích:** chuẩn bị kiến thức và quy tắc triển khai để so sánh EC2 x86_64 với ARM64 Graviton trong Tuần 2–3.
+
+## Snapshot cấu hình triển khai Tuần 2 (theo ảnh minh chứng 2026-12-18)
+
+| Thuộc tính                      | x86                      | ARM                     |
+| ------------------------------- | ------------------------ | ----------------------- |
+| Instance name                   | `bench-x86`              | `bench-arm`             |
+| Instance ID                     | `i-093034d1f131e60e3`    | `i-0e185a40438c39ac6`   |
+| Instance type                   | `t3.small`               | `t4g.small`             |
+| Runtime architecture            | `x86_64`                 | `aarch64`               |
+| AMI được chọn trong ảnh launch  | `ami-00f520ee0512d18fc`  | `ami-0b9649a2b81396507` |
+| AMI family                      | Amazon Linux 2023 x86_64 | Amazon Linux 2023 arm64 |
+| Availability Zone trên EC2 list | `us-east-1a`             | `us-east-1a`            |
+| EBS trong ảnh cấu hình          | 1 volume, 20 GiB         | 1 volume, 20 GiB        |
+
+Ảnh EC2 list ghi nhận hai instance Running và 3/3 status checks passed tại thời điểm chụp. Đây là ảnh chụp tại thời điểm đó, không khẳng định trạng thái hiện tại.
+
+Ảnh launch cho thấy subnet `subnet-0a74ebb2af6972fa4` được chọn ở màn hình cấu hình x86. Chưa dùng ảnh này để kết luận subnet thực tế của cả hai instance; cần kiểm tra `describe-instances`. Loại volume EBS (gp3/gp2) và instance profile đang gắn cũng cần xác nhận bằng CLI/Console. Không suy ra các thông tin chưa thấy từ kích thước volume.
+
+Ảnh minh chứng: `evidence/week2/ami-x86.png`, `ami-arm64.png`, `ec2-instances-status.png`.
 
 ## 1. So sánh kiến trúc x86_64 và ARM64
 
@@ -123,3 +142,17 @@ Hai instance cần được cấu hình càng giống nhau càng tốt, ngoại 
 - Cùng Security Group, cách truy cập và điều kiện mạng.
 - Cùng chế độ CPU credit và quy trình warm-up/ nghỉ giữa các lần đo.
 - Ghi lại thời gian chạy, request/second, latency, CPU, RAM và CPU credit.
+
+## 7. Vì sao chưa có `infra/launch.sh` và `credit-spec.json`
+
+Hai EC2 đã được tạo thủ công trong AWS Console và đang có ID cụ thể được ghi trong tài liệu. Repository hiện giữ `infra/setup.sh` cho các thao tác kiểm tra/xác minh an toàn. Không thêm script launch tự động khi chưa có đầy đủ tham số đã xác minh (AMI, subnet, profile, volume, tags, user data), vì chạy lại có thể tạo EC2 trùng và phát sinh chi phí.
+
+Tương tự, không thêm `credit-spec.json` với giá trị `standard` hoặc `unlimited` khi chưa có output xác nhận chế độ CPU Credit đang gắn trên từng instance. Trước benchmark, lấy cấu hình thực tế bằng:
+
+```bash
+aws ec2 describe-instance-credit-specifications \
+  --region us-east-1 \
+  --instance-ids i-093034d1f131e60e3 i-0e185a40438c39ac6
+```
+
+Chỉ tạo file cấu hình/automation sau khi nhóm thống nhất chế độ credit cần dùng và đã xác minh quyền Learner Lab.
