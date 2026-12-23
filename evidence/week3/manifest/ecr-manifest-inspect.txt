@@ -1,0 +1,26 @@
+Name:      189674884472.dkr.ecr.us-east-1.amazonaws.com/arm-vs-x86-app:v1
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:baf881c8ed986bae69e9333b7850d96549c627d82e75d33f3dc06d74ecd4717b
+
+Manifests:
+  Name:        189674884472.dkr.ecr.us-east-1.amazonaws.com/arm-vs-x86-app:v1@sha256:0c67050085af3d601da5f3b54de0dfa0e8df927a74d6fe2b0bb2296796936a1e
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    linux/amd64
+
+  Name:        189674884472.dkr.ecr.us-east-1.amazonaws.com/arm-vs-x86-app:v1@sha256:34b9be65befb6d3ffac29faf818cc297467af9596cd85aa560fe08fc3005c767
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    linux/arm64
+
+  Name:        189674884472.dkr.ecr.us-east-1.amazonaws.com/arm-vs-x86-app:v1@sha256:f7751142cdefc33013cc9a37c264805e0f4bac4dc859d6c6545278048af4c09b
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    unknown/unknown
+  Annotations:
+    vnd.docker.reference.type:   attestation-manifest
+    vnd.docker.reference.digest: sha256:0c67050085af3d601da5f3b54de0dfa0e8df927a74d6fe2b0bb2296796936a1e
+
+  Name:        189674884472.dkr.ecr.us-east-1.amazonaws.com/arm-vs-x86-app:v1@sha256:32f6e1f0f8998db2db1d8989a14f0767df0cb24d01db2298ffd74736266a0ef1
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    unknown/unknown
+  Annotations:
+    vnd.docker.reference.digest: sha256:34b9be65befb6d3ffac29faf818cc297467af9596cd85aa560fe08fc3005c767
+    vnd.docker.reference.type:   attestation-manifest
