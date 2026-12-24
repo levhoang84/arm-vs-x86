@@ -1,0 +1,14 @@
+Running 1m test @ http://172.31.40.168:8080/hash?n=200000
+  2 threads and 8 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency   600.97ms   29.40ms 644.50ms   97.86%
+    Req/Sec     8.76      5.07    20.00     67.53%
+  Latency Distribution
+     50%  601.43ms
+     75%  606.09ms
+     90%  611.12ms
+     99%  638.07ms
+  795 requests in 1.00m, 198.64KB read
+Requests/sec:     13.23
+Transfer/sec:      3.31KB
+CSV,13.234,600.97,601.43,616.69,638.07,795,795,0,0
