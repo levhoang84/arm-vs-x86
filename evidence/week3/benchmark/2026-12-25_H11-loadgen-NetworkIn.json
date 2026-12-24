@@ -1,0 +1,41 @@
+﻿{
+    "Label": "NetworkIn",
+    "Datapoints": [
+        {
+            "Timestamp": "2026-12-25T01:05:00+07:00",
+            "Average": 33945496.0,
+            "Maximum": 44127477.0,
+            "Unit": "Bytes"
+        },
+        {
+            "Timestamp": "2026-12-25T01:10:00+07:00",
+            "Average": 27030077.4,
+            "Maximum": 34513824.0,
+            "Unit": "Bytes"
+        },
+        {
+            "Timestamp": "2026-12-25T01:00:00+07:00",
+            "Average": 12295252.0,
+            "Maximum": 21957091.0,
+            "Unit": "Bytes"
+        },
+        {
+            "Timestamp": "2026-12-25T01:20:00+07:00",
+            "Average": 28734274.8,
+            "Maximum": 41099749.0,
+            "Unit": "Bytes"
+        },
+        {
+            "Timestamp": "2026-12-25T01:25:00+07:00",
+            "Average": 28704.4,
+            "Maximum": 71889.0,
+            "Unit": "Bytes"
+        },
+        {
+            "Timestamp": "2026-12-25T01:15:00+07:00",
+            "Average": 32502257.6,
+            "Maximum": 43685603.0,
+            "Unit": "Bytes"
+        }
+    ]
+}

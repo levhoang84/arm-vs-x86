@@ -1,0 +1,41 @@
+﻿{
+    "Label": "NetworkOut",
+    "Datapoints": [
+        {
+            "Timestamp": "2026-12-25T01:05:00+07:00",
+            "Average": 25468216.0,
+            "Maximum": 32847469.0,
+            "Unit": "Bytes"
+        },
+        {
+            "Timestamp": "2026-12-25T01:10:00+07:00",
+            "Average": 20319966.8,
+            "Maximum": 25943589.0,
+            "Unit": "Bytes"
+        },
+        {
+            "Timestamp": "2026-12-25T01:00:00+07:00",
+            "Average": 9271877.4,
+            "Maximum": 16412183.0,
+            "Unit": "Bytes"
+        },
+        {
+            "Timestamp": "2026-12-25T01:20:00+07:00",
+            "Average": 21543046.4,
+            "Maximum": 30670509.0,
+            "Unit": "Bytes"
+        },
+        {
+            "Timestamp": "2026-12-25T01:25:00+07:00",
+            "Average": 27394.6,
+            "Maximum": 69073.0,
+            "Unit": "Bytes"
+        },
+        {
+            "Timestamp": "2026-12-25T01:15:00+07:00",
+            "Average": 23959618.4,
+            "Maximum": 30160810.0,
+            "Unit": "Bytes"
+        }
+    ]
+}
