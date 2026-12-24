@@ -82,14 +82,44 @@ URI: `189674884472.dkr.ecr.us-east-1.amazonaws.com/arm-vs-x86-app`
 
 ## 5. CPU Credit – T3/T4g Unlimited
 
-Nếu instance chạy ở chế độ Unlimited và tích lũy surplus CPU credits, AWS có thể tính phí credit vượt mức. Giá Linux được công bố:
+Hai EC2 benchmark được cấu hình ở chế độ CPU credit `Unlimited`:
+
+| Instance  | Instance type | Credit mode |
+| --------- | ------------- | ----------- |
+| bench-x86 | t3.small      | Unlimited   |
+| bench-arm | t4g.small     | Unlimited   |
+
+Khi sử dụng chế độ Unlimited, nếu CPU credit usage vượt mức baseline và phát sinh surplus credits, AWS có thể tính phí bổ sung.
+
+Giá surplus CPU credit được tham khảo:
 
 | Họ instance | Phí surplus CPU credit |
 | ----------- | ---------------------: |
 | T3          |        $0.05/vCPU-hour |
 | T4g         |        $0.04/vCPU-hour |
 
-Không cộng khoản này vào ước tính cơ bản nếu chưa phát sinh surplus. Trong benchmark, theo dõi `CPUCreditBalance`/`CPUCreditUsage`, ghi chế độ credit và tránh để khác chế độ giữa hai máy.
+### 5.1. Kiểm tra surplus credit bằng CloudWatch
+
+Truy vấn CloudWatch cho hai instance trong khoảng
+2026-12-24T00:00:00Z đến 2026-12-25T00:00:00Z,
+với chu kỳ 300 giây, sử dụng hai metric:
+
+- `CPUSurplusCreditBalance`
+- `CPUSurplusCreditsCharged`
+
+Kết quả: tất cả datapoint được CloudWatch trả về của cả hai metric
+trên cả hai instance đều có giá trị `0.0`.
+
+Do đó, trong phạm vi dữ liệu CloudWatch đã truy vấn,
+không ghi nhận surplus CPU credit hoặc surplus credit bị tính phí.
+Khoản phí surplus CPU credit không được cộng vào ước tính benchmark
+cho khoảng thời gian này.
+
+Lưu ý: kết quả metric không thay thế hóa đơn AWS và không chứng minh
+tổng chi phí tài khoản bằng 0.
+
+Bằng chứng: `evidence/week3/infrastructure/2026-12-25_H12-cpu-surplus-summary.md`
+và các file JSON H12 cùng thư mục.
 
 ## 6. Công thức Cost-per-request
 
@@ -125,7 +155,7 @@ Chi phí trên một triệu request được tính bằng:
 **Phạm vi tính toán:**
 
 - Bao gồm chi phí EC2 và một volume EBS gp3 20 GiB cho mỗi máy benchmark.
-- Không bao gồm máy LoadGen, S3, ECR, IPv4, data transfer, CPU credit vượt mức và thuế.
+- Không bao gồm máy LoadGen, S3, ECR, IPv4, data transfer và thuế. Phí CPU surplus không được cộng vào ước tính; CloudWatch không ghi nhận khoản charged trong khoảng thời gian H12 đã kiểm tra.
 - K1 sử dụng dữ liệu retest riêng; không gộp với K1 ban đầu.
 - K2 và K3 sử dụng dữ liệu benchmark gốc.
 
@@ -166,7 +196,7 @@ Nhận xét:
 - ARM có chi phí ước tính cho mỗi job thấp hơn khoảng 15.08%.
 - Mặc dù ARM mất nhiều thời gian hơn một chút, mức giá EC2 theo giờ thấp hơn giúp chi phí trên mỗi job vẫn thấp hơn.
 
-Đây là ước tính dựa trên giá On-Demand và chi phí một volume EBS 20 GiB cho mỗi máy benchmark. Chưa bao gồm máy LoadGen, S3, ECR, IPv4, data transfer, CPU surplus credits và thuế.
+Đây là ước tính dựa trên giá On-Demand và chi phí một volume EBS 20 GiB cho mỗi máy benchmark. Chưa bao gồm máy LoadGen, S3, ECR, IPv4, data transfer và thuế. Phí CPU surplus không được cộng vào ước tính; CloudWatch không ghi nhận khoản charged trong khoảng thời gian H12 đã kiểm tra.
 
 Kết quả không phải hóa đơn AWS thực tế.
 
