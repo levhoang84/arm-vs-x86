@@ -10,10 +10,10 @@
 
 Ảnh chụp màn hình Instance type trong Learner Lab hiển thị:
 
-| Instance | Kiến trúc | vCPU | RAM | Linux On-Demand |
-|---|---|---:|---:|---:|
-| `t3.small` | x86_64 | 2 | 2 GiB | **$0.0208/giờ** |
-| `t4g.small` | ARM64 (Graviton2) | 2 | 2 GiB | **$0.0168/giờ** |
+| Instance    | Kiến trúc         | vCPU |   RAM | Linux On-Demand |
+| ----------- | ----------------- | ---: | ----: | --------------: |
+| `t3.small`  | x86_64            |    2 | 2 GiB | **$0.0208/giờ** |
+| `t4g.small` | ARM64 (Graviton2) |    2 | 2 GiB | **$0.0168/giờ** |
 
 Cả hai có cùng số vCPU và RAM. `t4g.small` có giá hiển thị thấp hơn trong ảnh Learner Lab.
 
@@ -23,9 +23,9 @@ Công thức:
 
 `Chi phí tháng = Giá mỗi giờ × Số giờ sử dụng`
 
-| Instance | Tính toán | Chi phí ước tính |
-|---|---:|---:|
-| `t3.small` | 0.0208 × 730 | **$15.18/tháng** |
+| Instance    |    Tính toán | Chi phí ước tính |
+| ----------- | -----------: | ---------------: |
+| `t3.small`  | 0.0208 × 730 | **$15.18/tháng** |
 | `t4g.small` | 0.0168 × 730 | **$12.26/tháng** |
 
 - Chênh lệch: `$0.0208 - $0.0168 = $0.0040/giờ`.
@@ -36,14 +36,20 @@ Công thức:
 
 ## 2. EBS gp3
 
-Dự kiến mỗi EC2 dùng một volume `gp3` dung lượng 20 GiB. Mức giá tham khảo của gp3 tại Region có giá $0.08/GB-tháng:
+### Chi phí lưu trữ EBS gp3
 
-| Hạng mục | Công thức | Ước tính |
-|---|---:|---:|
-| Một volume 20 GiB | 20 × $0.08 | **$1.60/tháng** |
-| Hai volume 20 GiB | 40 × $0.08 | **$3.20/tháng** |
+Các máy EC2 sử dụng volume EBS gp3 có dung lượng 20 GiB mỗi máy.
 
-Giá trên chỉ là dung lượng lưu trữ. gp3 bao gồm baseline 3.000 IOPS và 125 MB/s; IOPS/throughput provision thêm vượt mức đi kèm có thể tính phí riêng. EBS được tính theo thời gian provisioned, kể cả khi EC2 đã stop nhưng volume vẫn còn.
+| Máy EC2         | Dung lượng | Loại volume      | Chi phí/tháng |
+| --------------- | ---------: | ---------------- | ------------: |
+| `bench-x86`     |     20 GiB | gp3              |         $1.60 |
+| `bench-arm`     |     20 GiB | gp3              |         $1.60 |
+| `bench-loadgen` |     20 GiB | gp3              |         $1.60 |
+| **Tổng cộng**   | **60 GiB** | **3 volume gp3** |     **$4.80** |
+
+Giả định giá EBS gp3 là $0.08/GB-tháng và thời gian tính toán là 730 giờ/tháng.
+
+Trong phép so sánh hai máy benchmark, chỉ tính hai volume của `bench-x86` và `bench-arm`, tương ứng $3.20/tháng. Volume của `bench-loadgen` được ghi nhận riêng, không cộng vào chi phí so sánh hai kiến trúc.
 
 ## 3. Amazon S3
 
@@ -79,9 +85,9 @@ URI: `189674884472.dkr.ecr.us-east-1.amazonaws.com/arm-vs-x86-app`
 Nếu instance chạy ở chế độ Unlimited và tích lũy surplus CPU credits, AWS có thể tính phí credit vượt mức. Giá Linux được công bố:
 
 | Họ instance | Phí surplus CPU credit |
-|---|---:|
-| T3 | $0.05/vCPU-hour |
-| T4g | $0.04/vCPU-hour |
+| ----------- | ---------------------: |
+| T3          |        $0.05/vCPU-hour |
+| T4g         |        $0.04/vCPU-hour |
 
 Không cộng khoản này vào ước tính cơ bản nếu chưa phát sinh surplus. Trong benchmark, theo dõi `CPUCreditBalance`/`CPUCreditUsage`, ghi chế độ credit và tránh để khác chế độ giữa hai máy.
 
@@ -97,7 +103,34 @@ Nếu tính thêm EBS hoặc chi phí hạ tầng khác:
 
 `Cost-per-request = Hourly infrastructure cost / Requests processed per hour`
 
+### Ước tính Cost-per-million-requests từ benchmark Week 3
+
+Chi phí EC2 và EBS được quy đổi theo 730 giờ/tháng.
+
+| Hạ tầng           |   EC2/giờ |   EBS/giờ |  Tổng/giờ |
+| ----------------- | --------: | --------: | --------: |
+| x86 (`t3.small`)  | $0.020800 | $0.002192 | $0.022992 |
+| ARM (`t4g.small`) | $0.016800 | $0.002192 | $0.018992 |
+
+Chi phí trên một triệu request được tính bằng:
+
+`Cost/1M = Hourly infrastructure cost / (Throughput × 3600) × 1,000,000`
+
+| Kịch bản  | x86 ($/1M requests) | ARM ($/1M requests) |
+| --------- | ------------------: | ------------------: |
+| K1 retest |            0.005874 |            0.004548 |
+| K2        |            1.039994 |            0.397820 |
+| K3        |            0.658413 |            0.327630 |
+
+**Phạm vi tính toán:**
+
+- Bao gồm chi phí EC2 và một volume EBS gp3 20 GiB cho mỗi máy benchmark.
+- Không bao gồm máy LoadGen, S3, ECR, IPv4, data transfer, CPU credit vượt mức và thuế.
+- K1 sử dụng dữ liệu retest riêng; không gộp với K1 ban đầu.
+- K2 và K3 sử dụng dữ liệu benchmark gốc.
+
+Đây là ước tính dựa trên giá On-Demand và throughput đo được, không phải chi phí thực tế trên hóa đơn AWS. Kết quả có thể thay đổi theo mức sử dụng tài nguyên và giá dịch vụ tại thời điểm chạy.
+
 ## 7. Minh chứng
 
 - `evidence/2026-12-11_pricing-t3-t4g.png` – giá t3.small và t4g.small hiển thị trong Learner Lab.
-
