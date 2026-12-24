@@ -1,0 +1,14 @@
+Running 1m test @ http://172.31.38.242:8080/health
+  2 threads and 20 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency    10.45ms    8.24ms  43.76ms   76.67%
+    Req/Sec   541.97    506.59     1.73k    83.20%
+  Latency Distribution
+     50%    5.89ms
+     75%   14.63ms
+     90%   24.05ms
+     99%   34.71ms
+  63081 requests in 1.00m, 13.54MB read
+Requests/sec:   1050.72
+Transfer/sec:    230.87KB
+CSV,1050.724,10.45,5.89,28.55,34.71,63081,63081,0,0

@@ -1,0 +1,14 @@
+Running 1m test @ http://172.31.38.242:8080/matrix?size=120
+  2 threads and 8 connections
+  Thread Stats   Avg      Stdev     Max   +/- Stdev
+    Latency   814.91ms   40.65ms 909.56ms   97.42%
+    Req/Sec     4.99      1.32    10.00     83.85%
+  Latency Distribution
+     50%  817.53ms
+     75%  822.86ms
+     90%  825.81ms
+     99%  867.84ms
+  582 requests in 1.00m, 146.59KB read
+Requests/sec:      9.69
+Transfer/sec:      2.44KB
+CSV,9.685,814.91,817.53,827.85,867.84,582,582,0,0
