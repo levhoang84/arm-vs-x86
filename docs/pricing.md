@@ -131,6 +131,45 @@ Chi phí trên một triệu request được tính bằng:
 
 Đây là ước tính dựa trên giá On-Demand và throughput đo được, không phải chi phí thực tế trên hóa đơn AWS. Kết quả có thể thay đổi theo mức sử dụng tài nguyên và giá dịch vụ tại thời điểm chạy.
 
+### 6.2. Chi phí ước tính cho Processing Job K4
+
+K4 sử dụng thời gian hoàn thành Processing Job trung bình để ước tính chi phí cho một lần chạy job.
+
+Kết quả benchmark:
+
+| Máy               | Thời gian trung bình/job |
+| ----------------- | -----------------------: |
+| x86 (`t3.small`)  |               5.055 giây |
+| ARM (`t4g.small`) |               5.197 giây |
+
+Chi phí hạ tầng theo giờ, bao gồm EC2 và một volume EBS gp3 20 GiB:
+
+| Máy | EC2/giờ | EBS quy đổi/giờ |  Tổng/giờ |
+| --- | ------: | --------------: | --------: |
+| x86 | $0.0208 |       $0.002192 | $0.022992 |
+| ARM | $0.0168 |       $0.002192 | $0.018992 |
+
+Công thức:
+
+`Cost per job = Hourly infrastructure cost × (Average job duration in seconds / 3600)`
+
+Kết quả:
+
+| Máy | Thời gian/job | Chi phí ước tính/job |
+| --- | ------------: | -------------------: |
+| x86 |    5.055 giây |          $0.00003228 |
+| ARM |    5.197 giây |          $0.00002742 |
+
+Nhận xét:
+
+- x86 hoàn thành Processing Job nhanh hơn ARM khoảng 2.73%.
+- ARM có chi phí ước tính cho mỗi job thấp hơn khoảng 15.08%.
+- Mặc dù ARM mất nhiều thời gian hơn một chút, mức giá EC2 theo giờ thấp hơn giúp chi phí trên mỗi job vẫn thấp hơn.
+
+Đây là ước tính dựa trên giá On-Demand và chi phí một volume EBS 20 GiB cho mỗi máy benchmark. Chưa bao gồm máy LoadGen, S3, ECR, IPv4, data transfer, CPU surplus credits và thuế.
+
+Kết quả không phải hóa đơn AWS thực tế.
+
 ## 7. Minh chứng
 
 - `evidence/2026-12-11_pricing-t3-t4g.png` – giá t3.small và t4g.small hiển thị trong Learner Lab.
