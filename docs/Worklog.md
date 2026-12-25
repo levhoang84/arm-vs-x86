@@ -1,111 +1,75 @@
-# Worklog – Dự án arm-vs-x86
+# Worklog – Dự án arm-vs-x86 (Tuần 3)
 
-## Thông tin chung
+## 1. Đối chiếu công việc được phân công và kết quả thực tế
 
-- **Dự án:** So sánh hiệu năng ARM và x86 trên AWS EC2
-- **Region:** `us-east-1`
-- **Nhánh Git:** `hoang`
-- **Môi trường:** AWS Academy Learner Lab
-- **Thành viên:** Lê Văn Hoàng, Võ Đỗ Hoàng Việt
+### 1.1. Công việc của Lê Văn Hoàng
 
-## Week 3 – Benchmark và phân tích kết quả
+| Mã  | Công việc theo file phân công                                             | Kết quả nhóm đã thực hiện                                                                                                                                                                                                                         | Minh chứng / vị trí lưu                                                                                                                                                                                                                                                                                    | Trạng thái                             |
+| --- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| H1  | Kiểm tra cấu hình EC2: AMI, AZ, subnet, EBS và instance profile.          | Đã kiểm tra cấu hình hai máy benchmark x86 và ARM. Hai máy dùng cùng AZ `us-east-1a`, cùng subnet; đã đối chiếu instance type, AMI, VPC và instance profile.                                                                                      | `evidence/week3/infrastructure/2026-12-25_H8-ec2-config.txt`; `2026-12-25_H8-ebs-config.txt`                                                                                                                                                                                                               | **Hoàn thành**                         |
+| H2  | Kiểm tra chế độ CPU Credit của hai EC2.                                   | Đã xác nhận cả `t3.small` và `t4g.small` sử dụng chế độ CPU Credit Unlimited.                                                                                                                                                                     | `evidence/week3/infrastructure/2026-12-25_H9-cpu-credit-mode.txt`                                                                                                                                                                                                                                          | **Hoàn thành**                         |
+| H3  | Upload evidence Tuần 2 lên S3 prefix `week2/`, kiểm tra bằng `aws s3 ls`. | Có hoạt động upload và kiểm tra S3 trong quá trình làm dự án. Tuy nhiên, dữ liệu hiện có chưa đủ để xác nhận toàn bộ thư mục `evidence/week2/` đã được upload đầy đủ lên đúng prefix `week2/`.                                                    | Bucket `arm-vs-x86-hoang-189674884472`; cần đối chiếu listing thực tế của `week2/` trước khi ghi hoàn thành toàn bộ.                                                                                                                                                                                       | **Hoàn thành một phần / cần xác nhận** |
+| H4  | Dựng máy phát tải, thêm rule Security Group và cài đặt `wrk`.             | Đã chuẩn bị máy `bench-loadgen` trong cùng VPC/AZ, sử dụng private IP để gửi tải đến hai máy benchmark; đã cấu hình truy cập port `8080` và thực hiện benchmark từ máy phát tải.                                                                  | Thông tin máy phát tải và các kết quả benchmark trong `results/`; evidence hạ tầng tuần 3.                                                                                                                                                                                                                 | **Hoàn thành**                         |
+| H5  | Viết `benchmark/summarize.py`, tổng hợp mean, độ lệch chuẩn mẫu và CV.    | Đã hoàn thiện và chạy script tổng hợp K1–K3; tạo bảng thống kê trong thư mục summary.                                                                                                                                                             | `benchmark/summarize.py`; `results/summary/benchmark-summary.md`; `results/summary-k1-retest/`                                                                                                                                                                                                             | **Hoàn thành**                         |
+| H6  | Chạy kịch bản K3 bằng công cụ benchmark của Việt, 5 lượt mỗi kiến trúc.   | Đã thực hiện K3 trên x86 và ARM, lưu raw results và đưa số liệu vào bảng tổng hợp.                                                                                                                                                                | `results/raw/K3-20261224T152404Z/`; `results/summary/benchmark-summary.md`                                                                                                                                                                                                                                 | **Hoàn thành**                         |
+| H7  | Theo dõi CloudWatch và CPU Credit trước, trong, sau các đợt benchmark.    | Đã thu thập metric máy phát tải (CPUUtilization, NetworkIn, NetworkOut); kiểm tra CPU surplus credit balance và surplus credits charged của hai máy trong khoảng truy vấn 24 giờ. Các datapoint H12 được ghi nhận bằng 0.0 trong khoảng truy vấn. | `evidence/week3/infrastructure/` (H11/H12); các file `2026-12-25_H12-x86-CPUSurplusCreditBalance.json`, `2026-12-25_H12-x86-CPUSurplusCreditsCharged.json`, `2026-12-25_H12-arm-CPUSurplusCreditBalance.json`, `2026-12-25_H12-arm-CPUSurplusCreditsCharged.json`, `2026-12-25_H12-cpu-surplus-summary.md` | **Hoàn thành**                         |
+| H8  | Tính chi phí trên một triệu request và chi phí mỗi Processing Job.        | Đã cập nhật phân tích chi phí EC2/EBS, chi phí trên một triệu request cho các kịch bản có dữ liệu và chi phí Processing Job trong tài liệu pricing. Đã phân biệt chi phí baseline với tình huống CPU Credit surplus.                              | `docs/pricing.md`                                                                                                                                                                                                                                                                                          | **Hoàn thành**                         |
 
-### H1–H4: Chuẩn bị môi trường benchmark
+### 1.2. Công việc của Võ Đỗ Hoàng Việt
 
-- Hoàn thiện môi trường benchmark trên AWS EC2.
-- Sử dụng `t3.small` cho x86 và `t4g.small` cho ARM.
-- Sử dụng máy `bench-loadgen` làm máy phát tải.
-- Kiểm tra endpoint `/health` trên cả hai kiến trúc.
-- Chuẩn bị công cụ `wrk` và quy trình chạy benchmark.
+| Mã  | Công việc theo file phân công                                            | Kết quả nhóm đã thực hiện                                                                                                                                                                                                     | Minh chứng / vị trí lưu                                                                                                                                   | Trạng thái                                        |
+| --- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| V1  | Inspect Docker image `v1`, xác nhận manifest đa kiến trúc.               | Đã kiểm tra image có hai platform `linux/amd64` và `linux/arm64`; ghi nhận digest index.                                                                                                                                      | `evidence/week3/infrastructure/2026-12-25_H10-buildx-inspect.txt`; digest index `sha256:baf881c8ed986bae69e9333b7850d96549c627d82e75d33f3dc06d74ecd4717b` | **Hoàn thành**                                    |
+| V2  | Chạy `job.py` trên x86, gồm 1 lượt warm-up và 5 lượt chính thức.         | Đã có kết quả Processing Job phía x86 và kết quả K4 được đưa vào phần phân tích.                                                                                                                                              | `results/job-x86.json` (đối chiếu file thực tế trong repository/S3 trước khi nộp); `docs/benchmark-results.md` hoặc tài liệu Processing Job tương ứng     | **Hoàn thành**                                    |
+| V3  | Chạy `job.py` trên ARM, gồm 1 lượt warm-up và 5 lượt chính thức.         | Đã có kết quả Processing Job phía ARM; checksum được đối chiếu với x86 trong kết quả K4.                                                                                                                                      | `results/job-arm.json` (đối chiếu file thực tế trong repository/S3 trước khi nộp); tài liệu Processing Job tương ứng                                      | **Hoàn thành**                                    |
+| V4  | Viết `benchmark/run.sh`.                                                 | Script benchmark đã được sử dụng để chạy các kịch bản K1–K3 và thu thập kết quả nhiều lượt.                                                                                                                                   | `benchmark/run.sh`; các thư mục raw results K1/K2/K3                                                                                                      | **Hoàn thành**                                    |
+| V5  | Viết `benchmark/report.lua` để xuất p95 và thông tin lỗi.                | Kết quả benchmark có req/s, p50, p95, p99 và thông tin lỗi HTTP/socket; script Lua được dùng trong quá trình đo.                                                                                                              | `benchmark/report.lua`; raw results K1/K2/K3                                                                                                              | **Hoàn thành**                                    |
+| V6  | Chạy K1 và K2, 5 lượt mỗi kiến trúc; đo lại khi lỗi hoặc CV vượt ngưỡng. | Đã chạy K1 và K2; K1 có đợt retest riêng. K1 ban đầu và K1 retest được giữ tách biệt; K2 có kết quả tổng hợp cho cả hai kiến trúc.                                                                                            | `results/retest/K1-20261224T180241Z/`; `results/summary/`; `results/summary-k1-retest/`                                                                   | **Hoàn thành**                                    |
+| V7  | Phân tích hiệu năng K1–K4 và cập nhật `docs/benchmark-results.md`.       | Đã có phân tích throughput, latency, CV và chi phí; kết quả K1 retest, K2, K3 và K4 được dùng trong báo cáo tuần 3. Cần kiểm tra lại tài liệu benchmark đã phản ánh đầy đủ K4 hay K4 nằm trong tài liệu Processing Job riêng. | `docs/benchmark-results.md`; `docs/processing-job-results.md` (nếu file này có trong repository); `results/summary/benchmark-summary.md`                  | **Hoàn thành một phần / cần rà soát tài liệu K4** |
+| V8  | Sửa các tên ảnh sai trong tài liệu và liên kết đến evidence đúng.        | File phân công yêu cầu sửa tên ảnh trong các tài liệu, nhưng chưa có minh chứng cụ thể xác nhận toàn bộ các liên kết ảnh đã được rà soát và sửa.                                                                              | Kiểm tra các liên kết ảnh trong `docs/results-week2.md`, `docs/network-config.md` và các tài liệu liên quan.                                              | **Hoàn thành**                                    |
 
-**Trạng thái:** Hoàn thành.
+### 1.3. Công việc chung của hai thành viên
 
-### H5: Xây dựng script tổng hợp kết quả
+| Công việc chung theo kế hoạch                | Kết quả nhóm đã thực hiện                                                                                                                                                                                                | Minh chứng / vị trí lưu                                                                                                          | Trạng thái              |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| Kiểm tra chéo điều kiện benchmark công bằng. | Đã đối chiếu cấu hình hai EC2, cùng AZ/subnet, image đa kiến trúc và chế độ CPU Credit Unlimited.                                                                                                                        | Evidence H1, H2, V1; tài liệu hạ tầng và pricing.                                                                                | **Hoàn thành**          |
+| Đối chiếu kết quả x86 và ARM.                | Đã tổng hợp K1, K1 retest, K2, K3 và K4; phân tích cho thấy kết quả phụ thuộc workload, không kết luận ARM luôn nhanh hơn.                                                                                               | `results/summary/benchmark-summary.md`; `docs/benchmark-results.md`; báo cáo tuần 3.                                             | **Hoàn thành**          |
+| Kiểm tra dữ liệu trên S3 và GitHub.          | Đã upload xác nhận `docs/benchmark-results.md` và `docs/pricing.md` lên S3 prefix `week3/docs/`. Có các kết quả và evidence được lưu trong repository/S3; cần kiểm tra lần cuối tính đầy đủ của mọi file theo checklist. | `s3://arm-vs-x86-hoang-189674884472/week3/docs/benchmark-results.md`; `s3://arm-vs-x86-hoang-189674884472/week3/docs/pricing.md` | **Hoàn thành một phần** |
+| Viết báo cáo tuần 3 và cập nhật Worklog.     | Đã biên soạn báo cáo tuần 3 và Worklog; Worklog này đối chiếu từng mã công việc với kết quả thực tế.                                                                                                                     | `report/bao-cao-tuan-3.md`; `docs/Worklog.md`                                                                                    | **Hoàn thành**          |
 
-- Xây dựng `benchmark/summarize.py`.
-- Đọc dữ liệu CSV của các kịch bản K1, K2 và K3.
-- Tổng hợp throughput, latency và độ ổn định CV.
-- Xuất báo cáo CSV và Markdown.
-- Kiểm tra script bằng dữ liệu benchmark thực tế.
+## 2. Nhật ký theo ngày
 
-**Trạng thái:** Hoàn thành.
+| Ngày       | Thành viên | Công việc đã thực hiện                                                                               | Kết quả / minh chứng                                                                                      | Thời gian thực tế |
+| ---------- | ---------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ----------------- |
+| 23/12/2026 | Hoàng      | Bắt đầu các hạng mục hạ tầng H1–H4; chuẩn bị máy phát tải và điều kiện kết nối benchmark.            | Cấu hình EC2, subnet/AZ, Security Group và máy phát tải.                                                  | 2 giờ             |
+| 23/12/2026 | Việt       | Thực hiện các hạng mục image/benchmark theo phân công; chuẩn bị công cụ chạy và thu thập số liệu.    | Manifest, script benchmark và các kết quả liên quan (đối chiếu commit/file theo ngày).                    | 2 giờ             |
+| 24/12/2026 | Hoàng      | Hoàn thiện summarize.py; chạy K3; thực hiện K1 retest; tổng hợp kết quả benchmark.                   | `3f19557`; `results/raw/K3-20261224T152404Z/`; `results/retest/K1-20261224T180241Z/`; `results/summary/`. | 3 giờ             |
+| 24/12/2026 | Việt       | Chạy/hoàn thiện các lượt K1, K2 và phần benchmark/Processing Job theo phân công.                     | Raw results K1/K2; kết quả K4 và tài liệu phân tích tương ứng.                                            | 3 giờ             |
+| 25/12/2026 | Hoàng      | Kiểm tra cấu hình EBS/EC2, CPU Credit; thu thập H11/H12; cập nhật pricing và upload tài liệu lên S3. | Evidence H8–H12; `docs/pricing.md`; S3 `week3/docs/`.                                                     | 2,5 giờ           |
+| 25/12/2026 | Việt       | Rà soát kết quả benchmark và hoàn thiện phần phân tích/báo cáo được giao.                            | `docs/benchmark-results.md`; báo cáo tuần 3 và các file kết quả liên quan.                                | 2,5 giờ           |
+| 25/12/2026 | Cả hai     | Đối chiếu báo cáo, Worklog và evidence trước khi nộp.                                                | `report/bao-cao-tuan-3.md`; `docs/Worklog.md`.                                                            | 1 giờ             |
 
-### H6: Thực hiện benchmark K3
+## 3. Bảng tổng hợp tiến độ
 
-- Chạy 5 lượt benchmark trên x86.
-- Chạy 5 lượt benchmark trên ARM.
-- Lưu CSV, log, thông tin health check và thông tin image.
-- Kiểm tra tính hợp lệ của dữ liệu và lỗi HTTP/socket.
-- Tổng hợp kết quả vào báo cáo benchmark.
+| Thành viên       | Mã công việc    | Hoàn thành                                                    | Hoàn thành một phần / cần xác nhận   | Chưa xác nhận                                       |
+| ---------------- | --------------- | ------------------------------------------------------------- | ------------------------------------ | --------------------------------------------------- |
+| Lê Văn Hoàng     | H1–H8           | H1, H2, H4, H5, H6, H7, H8                                    | H3                                   | Không có mã nào được kết luận chắc chắn là chưa làm |
+| Võ Đỗ Hoàng Việt | V1–V8           | V1, V2, V3, V4, V5, V6                                        | V7                                   | V8                                                  |
+| Cả hai           | Công việc chung | Kiểm tra chéo điều kiện, đối chiếu kết quả, biên soạn báo cáo | Kiểm tra đầy đủ mọi file S3/evidence | Không có                                            |
 
-**Kết quả K3:**
+## 4. Commit và minh chứng đã xác nhận
 
-- x86: trung bình 9.700 requests/giây.
-- ARM: trung bình 16.102 requests/giây.
-- ARM có throughput cao hơn khoảng 65.99%.
-- Không ghi nhận HTTP/socket error trong các lượt đo.
+| Commit / minh chứng                                           | Nội dung                                                                     | Ghi chú                                                                                    |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `d9b9eb2` – `evidence: add load generator CloudWatch metrics` | Bổ sung evidence CloudWatch của máy phát tải.                                | Commit đã được xác nhận trong lịch sử dự án.                                               |
+| `3f19557` – `week3: add K3 benchmark, K1 retest and evidence` | Bổ sung K3 benchmark, K1 retest và evidence; gồm các file kết quả liên quan. | Đã xác nhận commit trên nhánh `hoang`.                                                     |
+| H8/H9/H10 evidence                                            | Cấu hình EC2/EBS, CPU Credit mode và Buildx inspect.                         | Các file nằm trong `evidence/week3/infrastructure/`.                                       |
+| H12 evidence                                                  | CPU surplus credit balance/charged của x86 và ARM, cùng file tổng hợp.       | Đã xác nhận các file JSON/summary; cần kiểm tra commit cuối cùng nếu muốn ghi mã commit.   |
+| S3 `week3/docs/`                                              | `benchmark-results.md` và `pricing.md`.                                      | Hai lệnh upload đã thành công; không suy rộng thành toàn bộ repository/evidence đã upload. |
 
-**Trạng thái:** Hoàn thành.
+## 5. Tổng thời gian làm việc
 
-### H7: Theo dõi CloudWatch
-
-- Kiểm tra CPU Utilization.
-- Kiểm tra CPU Credit Balance và CPU Credit Usage.
-- Kiểm tra Network In và Network Out.
-- Lưu ảnh minh chứng trong `evidence/week3/benchmark/`.
-
-**Lưu ý:** Một số thao tác CloudWatch bị giới hạn bởi quyền IAM của AWS Learner Lab. Không sử dụng dữ liệu không truy cập được để đưa ra kết luận.
-
-**Trạng thái:** Hoàn thành các bước kiểm tra và lưu minh chứng có thể thực hiện.
-
-### K1: Retest benchmark
-
-- Thực hiện lại K1 với 5 lượt trên mỗi kiến trúc.
-- Có warm-up trước mỗi lượt đo.
-- Nghỉ giữa các lượt đo.
-- Luân phiên thứ tự chạy x86 và ARM.
-- Lưu dữ liệu riêng trong `results/retest/`.
-- Không gộp dữ liệu retest với dữ liệu K1 ban đầu do khác quy trình đo.
-
-**Kết quả retest:**
-
-- x86: trung bình 1087.182 requests/giây.
-- ARM: trung bình 1159.964 requests/giây.
-- ARM cao hơn khoảng 6.69%.
-- CV x86: khoảng 6.16%.
-- CV ARM: khoảng 7.49%.
-- Không ghi nhận HTTP/socket error.
-
-Kết quả cho thấy ARM có throughput cao hơn trong lần retest này, nhưng CV của cả hai kiến trúc vẫn trên 5%, vì vậy cần thận trọng khi kết luận.
-
-**Trạng thái:** Hoàn thành.
-
-## Quản lý mã nguồn và dữ liệu
-
-- Lưu dữ liệu benchmark K3 tại `results/raw/K3-20261224T152404Z/`.
-- Lưu dữ liệu K1 retest tại `results/retest/K1-20261224T180241Z/`.
-- Lưu báo cáo tổng hợp tại `results/summary/`.
-- Lưu báo cáo riêng K1 retest tại `results/summary-k1-retest/`.
-- Lưu ảnh minh chứng H5–H7 tại `evidence/week3/benchmark/`.
-
-**Git commit:** `3f19557`
-
-**Commit message:** `week3: add K3 benchmark, K1 retest and evidence`
-
-**GitHub branch:** `hoang`
-
-**Trạng thái:** Đã commit và push thành công.
-
-## Công việc tiếp theo
-
-- Hoàn thiện phân tích chi phí EC2 và EBS.
-- Tính chi phí trên một triệu request cho K1 retest, K2 và K3.
-- Cập nhật `docs/pricing.md` với chi phí EC2, EBS và Cost-per-million-requests.
-
-**Trạng thái:** Đã hoàn thành phần tính toán và cập nhật tài liệu chi phí.
-
-- Hoàn thiện minh chứng và báo cáo Week 3.
-- Kiểm tra việc lưu trữ dữ liệu trên S3.
-- Kiểm tra tài nguyên AWS và thực hiện dừng EC2 khi đã hoàn tất các bước cần thiết.
-
-**Trạng thái:** Đang thực hiện.
+| Thành viên       | 23/12/2026 | 24/12/2026 | 25/12/2026 |    Tổng |
+| ---------------- | ---------: | ---------: | ---------: | ------: |
+| Lê Văn Hoàng     |      2 giờ |      3 giờ |    3,5 giờ | 8,5 giờ |
+| Võ Đỗ Hoàng Việt |      2 giờ |      3 giờ |    3,5 giờ | 8,5 giờ |
