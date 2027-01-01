@@ -1,0 +1,27 @@
+2027-01-01 12:45:57    2.6 KiB week1/docs/app-design.md
+2027-01-01 12:45:59    3.3 KiB week1/docs/benchmark-plan.md
+2027-01-01 12:46:02    2.6 KiB week1/docs/compatibility-plan.md
+2027-01-01 12:46:05    4.9 KiB week1/docs/iam-config.md
+2027-01-01 12:45:55  327.2 KiB week1/docs/image/architecture.png
+2027-01-01 12:46:08    3.8 KiB week1/docs/network-config.md
+2027-01-01 12:46:11    3.2 KiB week1/docs/notes-container.md
+2027-01-01 12:46:14   10.2 KiB week1/docs/notes-infrastructure.md
+2027-01-01 12:45:51  173.7 KiB week1/evidence/2026-12-10_budget-start.png
+2027-01-01 12:45:51  237.5 KiB week1/evidence/2026-12-10_iam-check.png
+2027-01-01 12:45:51  237.6 KiB week1/evidence/2026-12-10_network-check.png
+2027-01-01 12:45:51  245.1 KiB week1/evidence/2026-12-10_route-table.png
+2027-01-01 12:45:51  150.1 KiB week1/evidence/2026-12-10_sts-identity.png
+2027-01-01 12:45:52  262.0 KiB week1/evidence/2026-12-11_ecr-console.png
+2027-01-01 12:45:52  277.9 KiB week1/evidence/2026-12-11_ecr-repo.png
+2027-01-01 12:45:51  349.1 KiB week1/evidence/2026-12-11_pricing-t3-t4g.png
+2027-01-01 12:45:51  269.8 KiB week1/evidence/2026-12-11_s3-create.png
+2027-01-01 12:45:51  272.7 KiB week1/evidence/2026-12-11_s3-test.png
+2027-01-01 12:45:51  314.1 KiB week1/evidence/2026-12-11_sg-console_inbound-rules.png
+2027-01-01 12:45:51  294.5 KiB week1/evidence/2026-12-11_sg-console_tags.png
+2027-01-01 12:45:51  229.4 KiB week1/evidence/2026-12-11_sg-rules.png
+2027-01-01 12:45:51  184.9 KiB week1/evidence/2026-12-11_tags-check.png
+2027-01-01 12:46:17    6.1 KiB week1/infra/setup.sh
+2027-01-01 12:46:20   23.9 KiB week1/report/bao-cao-tuan-1.md
+
+Total Objects: 24
+   Total Size: 3.8 MiB
