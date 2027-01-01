@@ -76,7 +76,7 @@ aws ecr describe-repositories \
 
 ## 6. Bằng chứng
 
-- `evidence/2026-12-10_sts-identity.png`
-- `evidence/2026-12-10_iam-check.png`
-- `evidence/2026-12-11_s3-create.png`
-- `evidence/2026-12-11_ecr-repo.png`
+- `evidence/week1/2026-12-10_sts-identity.png`
+- `evidence/week1/2026-12-10_iam-check.png`
+- `evidence/week1/2026-12-11_s3-create.png`
+- `evidence/week1/2026-12-11_ecr-repo.png`

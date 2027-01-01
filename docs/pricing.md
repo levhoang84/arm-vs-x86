@@ -202,4 +202,4 @@ Kết quả không phải hóa đơn AWS thực tế.
 
 ## 7. Minh chứng
 
-- `evidence/2026-12-11_pricing-t3-t4g.png` – giá t3.small và t4g.small hiển thị trong Learner Lab.
+- `evidence/week1/2026-12-11_pricing-t3-t4g.png` – giá t3.small và t4g.small hiển thị trong Learner Lab.

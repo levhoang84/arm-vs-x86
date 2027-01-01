@@ -22,7 +22,7 @@
 
 Ảnh launch cho thấy subnet `subnet-0a74ebb2af6972fa4` được chọn ở màn hình cấu hình x86. Chưa dùng ảnh này để kết luận subnet thực tế của cả hai instance; cần kiểm tra `describe-instances`. Loại volume EBS (gp3/gp2) và instance profile đang gắn cũng cần xác nhận bằng CLI/Console. Không suy ra các thông tin chưa thấy từ kích thước volume.
 
-Ảnh minh chứng: `evidence/week2/ami-x86.png`, `ami-arm64.png`, `ec2-instances-status.png`.
+Ảnh minh chứng: `evidence/week2/ami-x86.png`, `ami-arm64.png`, `evidence/week2/ec2-instance.png`.
 
 ## 1. So sánh kiến trúc x86_64 và ARM64
 
