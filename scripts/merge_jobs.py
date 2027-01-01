@@ -1,7 +1,13 @@
-import json, math, statistics as st, sys
+import argparse, json, math, statistics as st, sys
 from pathlib import Path
 
-d = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
+ap = argparse.ArgumentParser(description="Tổng hợp Processing Job (K4a/K4b).")
+ap.add_argument("dir", nargs="?", default=".", help="thư mục chứa job-<arch>-<i>.json")
+ap.add_argument("--workers", type=int, default=1, help="số worker kỳ vọng (K4b: 2)")
+ap.add_argument("--executor", choices=("process", "thread"), default="process")
+ap.add_argument("--out-md", help="file Markdown tổng hợp (mặc định: <dir>/job-summary.md)")
+args = ap.parse_args()
+d = Path(args.dir)
 ARCH = {"x86": "x86_64", "arm": "aarch64"}
 PARAMS = {"rounds": 20, "hash_n": 200000, "matrix_size": 120}
 
@@ -30,6 +36,11 @@ for arch, fs in files.items():
             r[k] = value
         if r["machine"] != ARCH[arch]:
             sys.exit(f"LỖI: {f.name} có machine={r['machine']}, cần {ARCH[arch]}")
+        # JSON của K4a (tuần 3) không có trường workers, coi là 1 worker
+        if r.get("workers", 1) != args.workers:
+            sys.exit(f"LỖI: {f.name} có workers={r.get('workers', 1)}, cần {args.workers}")
+        if args.workers > 1 and r.get("executor") != args.executor:
+            sys.exit(f"LỖI: {f.name} có executor={r.get('executor')}, cần {args.executor}")
         for k, v in PARAMS.items():
             if k not in r:
                 unchecked.add(k)
@@ -41,7 +52,7 @@ for key in ("digest", "checksum"):
     if len({json.dumps(r[key]) for rs in runs.values() for r in rs}) != 1:
         sys.exit(f"LỖI: {key} không khớp giữa các lượt/máy")
 
-lines = ["# Tổng hợp Processing Job", "",
+lines = [f"# Tổng hợp Processing Job ({args.workers} worker)", "",
          "| Máy | Chỉ số | Mean | Độ lệch chuẩn mẫu | CV (%) |",
          "|---|---|---|---|---|"]
 for arch, rs in runs.items():
@@ -57,5 +68,7 @@ if unchecked:
     lines.append(f"Chưa xác minh được từ JSON (không có trường): {', '.join(sorted(unchecked))}.")
 
 text = "\n".join(lines) + "\n"
-(d / "job-summary.md").write_text(text)
+out = Path(args.out_md) if args.out_md else d / "job-summary.md"
+out.parent.mkdir(parents=True, exist_ok=True)
+out.write_text(text, encoding="utf-8")
 print(text)

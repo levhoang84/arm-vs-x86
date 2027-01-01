@@ -54,12 +54,12 @@ Tuần 2 đã triển khai ứng dụng container trên hai EC2, xác nhận hai
 189674884472.dkr.ecr.us-east-1.amazonaws.com/arm-vs-x86-app:v1
 ```
 
-Ảnh `2026-12-18_ecr-multiarch-manifest.png` ghi nhận kết quả `docker buildx imagetools inspect` với image index chứa:
+Ảnh `evidence/week2/ecr-image-manifest.png` ghi nhận kết quả `docker buildx imagetools inspect` với image index chứa:
 
 - `linux/amd64`
 - `linux/arm64`
 
-Ảnh `2026-12-18_buildx-multiarch-push.png` ghi nhận quá trình build và push multi-platform image. Vì vậy, mục manifest không còn là hạng mục thiếu.
+Ảnh `evidence/week2/buildx-multiarch-push.png` ghi nhận quá trình build và push multi-platform image. Vì vậy, mục manifest không còn là hạng mục thiếu.
 
 ## 4. Kiểm thử ứng dụng
 
@@ -106,12 +106,12 @@ Các thời gian trên là kết quả của lần gọi kiểm tra đơn lẻ, 
 
 | Metric              | Ảnh minh chứng                                 | Nhận xét                                        |
 | ------------------- | ---------------------------------------------- | ----------------------------------------------- |
-| `CPUUtilization`    | `2026-12-18_cloudwatch-cpu-utilization.png`    | Đã hiển thị hai instance                        |
-| `CPUCreditUsage`    | `2026-12-18_cloudwatch-cpu-credit-usage.png`   | Đã hiển thị hai instance                        |
-| `CPUCreditBalance`  | `2026-12-18_cloudwatch-cpu-credit-balance.png` | Đã hiển thị hai instance                        |
-| `NetworkIn`         | `2026-12-18_cloudwatch-network-in.png`         | Đã hiển thị hai instance                        |
-| `NetworkOut`        | `2026-12-18_cloudwatch-network-out.png`        | Đã hiển thị hai instance                        |
-| `StatusCheckFailed` | `2026-12-18_cloudwatch-status-check.png`       | Hai đường biểu đồ ở mức 0 trong cửa sổ quan sát |
+| `CPUUtilization`    | `evidence/week2/cpu-comparison.png`    | Đã hiển thị hai instance                        |
+| `CPUCreditUsage`    | `evidence/week2/cpu-credit-usage.png`   | Đã hiển thị hai instance                        |
+| `CPUCreditBalance`  | `evidence/week2/cpu-credit-balance.png` | Đã hiển thị hai instance                        |
+| `NetworkIn`         | `evidence/week2/network-in.png`         | Đã hiển thị hai instance                        |
+| `NetworkOut`        | `evidence/week2/network-out.png`        | Đã hiển thị hai instance                        |
+| `StatusCheckFailed` | `evidence/week2/status-check.png`       | Hai đường biểu đồ ở mức 0 trong cửa sổ quan sát |
 
 Các ảnh được chụp với khoảng thời gian hiển thị 3 giờ. Chúng chứng minh đã xem metric trong cửa sổ đó; không phải dữ liệu benchmark và không đại diện cho toàn bộ thời gian hoạt động của instance.
 
@@ -132,7 +132,7 @@ Trong phạm vi có bằng chứng, nhóm đã triển khai cùng ứng dụng c
 
 ## 8. Danh sách ảnh minh chứng
 
-- AMI/EC2/Security Group: `ami-x86.png`, `ami-arm64.png`, `ec2-instances-status.png`, `security-group.png`.
-- Docker/ECR: `t3-docker-installed.png`, `t4g-docker-installed.png`, `buildx-multiarch-push.png`, `ecr-repository.png`, `ecr-multiarch-manifest.png`.
+- AMI/EC2/Security Group: `ami-x86.png`, `ami-arm64.png`, `evidence/week2/ec2-instance.png`, `security-group.png`.
+- Docker/ECR: `t3-docker-installed.png`, `t4g-docker-installed.png`, `buildx-multiarch-push.png`, `ecr-repository.png`, `evidence/week2/ecr-image-manifest.png`.
 - API: `t3-container-health.png`, `t4g-container-health.png`, `t3-compute-api.png`, `t4g-compute-api.png`.
-- CloudWatch: `cloudwatch-cpu-utilization.png`, `cloudwatch-cpu-credit-usage.png`, `cloudwatch-cpu-credit-balance.png`, `cloudwatch-network-in.png`, `cloudwatch-network-out.png`, `cloudwatch-status-check.png`.
+- CloudWatch: `evidence/week2/cpu-comparison.png`, `evidence/week2/cpu-credit-usage.png`, `evidence/week2/cpu-credit-balance.png`, `evidence/week2/network-in.png`, `evidence/week2/network-out.png`, `evidence/week2/status-check.png`.

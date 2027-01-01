@@ -49,7 +49,7 @@ Các lỗi `exec format error`, `no matching manifest for linux/arm64`, thiếu 
 ## 5. Minh chứng
 
 - `evidence/week2/buildx-multiarch-push.png`
-- `evidence/week2/ecr-multiarch-manifest.png`
+- `evidence/week2/ecr-image-manifest.png`
 - `evidence/week2/t3-container-health.png`
 - `evidence/week2/t4g-container-health.png`
 - `evidence/week2/t3-compute-api.png`

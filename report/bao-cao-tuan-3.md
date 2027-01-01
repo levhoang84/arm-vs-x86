@@ -94,7 +94,7 @@ Ba máy EC2 được triển khai trong Region `us-east-1`, cùng Availability Z
 
 Cả ba instance được xác nhận ở trạng thái `Running`, `3/3 checks passed`. Hai máy benchmark dùng cùng cấu hình dung lượng EBS `20 GiB gp3`; CPU Credit Specification của `t3.small` và `t4g.small` đều là `Unlimited`. Vì mục tiêu là so sánh hai máy đích nên không suy rộng kết luận CPU Credit của hai máy này sang `bench-loadgen`.
 
-Minh chứng cấu hình được lưu tại `evidence/week3/infrastructure/`, gồm các file H8 về EC2/EBS và H9 về CPU Credit. Ảnh tổng quan ba instance cùng AZ được lưu tại `evidence/week3/benchmark/ec2-3-instances-same-az.jpg`.
+Minh chứng cấu hình được lưu tại `evidence/week3/infrastructure/`, gồm các file H8 về EC2/EBS và H9 về CPU Credit. Ảnh tổng quan ba instance cùng AZ được lưu tại `evidence/week3/infrastructure/2026-12-23_H1-ec2-instances.png`.
 
 Security Group `arm-vs-x86-loadgen-sg` chỉ mở SSH cho nguồn quản trị được cho phép và EC2 Instance Connect prefix list. Rule tạm `Viet-temp` được sử dụng để truyền file đã được gỡ bỏ sau khi hoàn tất. Lưu lượng benchmark giữa load generator và hai target sử dụng Private IPv4.
 

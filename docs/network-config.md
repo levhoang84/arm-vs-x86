@@ -90,7 +90,7 @@ Default VPC hiện có Internet Gateway, route mặc định `0.0.0.0/0` đến 
 
 ## 7. Bằng chứng
 
-- `evidence/2026-12-10_network-check.png`
-- `evidence/2026-12-10_route-table.png`
-- `evidence/2026-12-10_sg-rules.png`
-- `evidence/2026-12-10_sg-console.png`
+- `evidence/week1/2026-12-10_network-check.png`
+- `evidence/week1/2026-12-10_route-table.png`
+- `evidence/week1/2026-12-11_sg-rules.png`
+- `evidence/week1/2026-12-11_sg-console_inbound-rules.png`
