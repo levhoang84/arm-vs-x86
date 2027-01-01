@@ -31,19 +31,19 @@ Tiếp nối điểm mốc cuối Tuần 3 đã được xác nhận (`bd5f246`)
 
 ### 2.1. Phân công nhiệm vụ Tuần 4
 
-| Thành viên | Vai trò chính | Mã việc | Hạng mục phụ trách và hoàn thành |
-| :--- | :--- | :---: | :--- |
-| **Lê Văn Hoàng** (24110218) | Hạ tầng AWS, S3, CloudWatch, Chi phí & Quản lý tài nguyên | `H4.1`–`H4.8` | Kiểm tra phục hồi 3 EC2 & container sau Stop/Start; viết `scripts/verify_s3.sh` đồng bộ và xác nhận `aws s3 ls` toàn bộ bucket; thu thập CloudWatch & CPU Credit đợt đo K4b/K1; cập nhật chi phí K4b & bảng Trade-off trong `docs/pricing.md`; kiểm toán tài nguyên AWS & ngân sách; viết phần Hạ tầng/S3/Chi phí của báo cáo; dừng an toàn 3 EC2 sau Demo. |
-| **Võ Đỗ Hoàng Việt** (24110382) | Ứng dụng, Multi-arch `:v2`, Thực nghiệm K4b/K1 & Tương thích ARM | `V4.1`–`V4.8` | Nâng cấp `app/job.py` 2 vCPU (`process`/`thread`) và `scripts/merge_jobs.py`; build & inspect image `arm-vs-x86-app:v2`; thực hiện phép đo K4b (2 vCPU), phép thử GIL và K1 kiểm soát Tuần 4; thu thập `docker stats` ~200% CPU; sửa đường dẫn ảnh đạt 0 lỗi; cập nhật `docs/compatibility-issues.md` và `docs/benchmark-results.md`. |
-| **Cả hai** | Kiểm tra chéo, Báo cáo tổng kết & Video Demo | Chung | Kiểm tra chéo độ khớp số liệu từ CSV/JSON gốc tới toàn bộ tài liệu; hoàn thiện `report/bao-cao-tuan-4.md`, `README.md`, `docs/Worklog.md` đối chiếu Git; trình bày Video Demo nghiệm thu (≤ 10 phút). |
+| Thành viên                      | Vai trò chính                                                    |    Mã việc    | Hạng mục phụ trách và hoàn thành                                                                                                                                                                                                                                                                                                                            |
+| :------------------------------ | :--------------------------------------------------------------- | :-----------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Lê Văn Hoàng** (24110218)     | Hạ tầng AWS, S3, CloudWatch, Chi phí & Quản lý tài nguyên        | `H4.1`–`H4.8` | Kiểm tra phục hồi 3 EC2 & container sau Stop/Start; viết `scripts/verify_s3.sh` đồng bộ và xác nhận `aws s3 ls` toàn bộ bucket; thu thập CloudWatch & CPU Credit đợt đo K4b/K1; cập nhật chi phí K4b & bảng Trade-off trong `docs/pricing.md`; kiểm toán tài nguyên AWS & ngân sách; viết phần Hạ tầng/S3/Chi phí của báo cáo; dừng an toàn 3 EC2 sau Demo. |
+| **Võ Đỗ Hoàng Việt** (24110382) | Ứng dụng, Multi-arch `:v2`, Thực nghiệm K4b/K1 & Tương thích ARM | `V4.1`–`V4.8` | Nâng cấp `app/job.py` 2 vCPU (`process`/`thread`) và `scripts/merge_jobs.py`; build & inspect image `arm-vs-x86-app:v2`; thực hiện phép đo K4b (2 vCPU), phép thử GIL và K1 kiểm soát Tuần 4; thu thập `docker stats` ~200% CPU; sửa đường dẫn ảnh đạt 0 lỗi; cập nhật `docs/compatibility-issues.md` và `docs/benchmark-results.md`.                       |
+| **Cả hai**                      | Kiểm tra chéo, Báo cáo tổng kết & Video Demo                     |     Chung     | Kiểm tra chéo độ khớp số liệu từ CSV/JSON gốc tới toàn bộ tài liệu; hoàn thiện `report/bao-cao-tuan-4.md`, `README.md`, `docs/Worklog.md` đối chiếu Git; trình bày Video Demo nghiệm thu (≤ 10 phút).                                                                                                                                                       |
 
 ### 2.2. Tổng hợp thời gian làm việc toàn khóa (Tuần 1 – Tuần 4)
 
-| Thành viên | Tuần 1 | Tuần 2 | Tuần 3 | Tuần 4 | Tổng toàn khóa |
-| :--- | ---: | ---: | ---: | ---: | ---: |
-| Lê Văn Hoàng (24110218) | 8,0 giờ | 9,0 giờ | 8,5 giờ | 8,5 giờ | **34,0 giờ** |
-| Võ Đỗ Hoàng Việt (24110382) | 8,0 giờ | 9,5 giờ | 8,5 giờ | 8,5 giờ | **34,5 giờ** |
-| **Tổng cộng nhóm** | **16,0 giờ** | **18,5 giờ** | **17,0 giờ** | **17,0 giờ** | **68,5 giờ** |
+| Thành viên                  |       Tuần 1 |       Tuần 2 |       Tuần 3 |       Tuần 4 | Tổng toàn khóa |
+| :-------------------------- | -----------: | -----------: | -----------: | -----------: | -------------: |
+| Lê Văn Hoàng (24110218)     |      8,0 giờ |      9,0 giờ |      8,5 giờ |      8,5 giờ |   **34,0 giờ** |
+| Võ Đỗ Hoàng Việt (24110382) |      8,0 giờ |      9,5 giờ |      8,5 giờ |      8,5 giờ |   **34,5 giờ** |
+| **Tổng cộng nhóm**          | **16,0 giờ** | **18,5 giờ** | **17,0 giờ** | **17,0 giờ** |   **68,5 giờ** |
 
 Chi tiết nhật ký từng ngày và mã commit Git đối chiếu được ghi nhận đầy đủ trong [docs/Worklog.md](../docs/Worklog.md).
 
@@ -57,14 +57,14 @@ Chi tiết nhật ký từng ngày và mã commit Git đối chiếu được gh
 
 Hệ thống giữ nguyên cấu hình đối chứng công bằng đã được xác nhận ở Tuần 3 trong Region `us-east-1`, cùng Availability Zone `us-east-1a`, cùng VPC `vpc-05775a3e7f2a22950` và subnet `subnet-0a74ebb2af6972fa4`:
 
-| Thuộc tính | `bench-x86` (Target x86) | `bench-arm` (Target ARM) | `bench-loadgen` (Load Generator) |
-| :--- | :--- | :--- | :--- |
-| **Instance ID** | `i-093034d1f131e60e3` | `i-0e185a40438c39ac6` | `i-0352cc4165d5101be` |
-| **Instance Type** | `t3.small` (2 vCPU, 2 GiB) | `t4g.small` (2 vCPU, 2 GiB) | `t3.medium` (2 vCPU, 4 GiB) |
-| **Kiến trúc CPU** | `x86_64` (Intel Xeon, 1 core / 2 SMT) | `aarch64` (AWS Graviton2, 2 physical cores) | `x86_64` |
-| **Private IPv4** | `172.31.38.242` | `172.31.40.168` | `172.31.38.82` |
-| **EBS Volume** | `20 GiB gp3` (`vol-0e08e15aae07b0d7f`) | `20 GiB gp3` (`vol-0608ed6495302f311`) | `20 GiB gp3` (`vol-02cd9c83e0c606564`) |
-| **CPU Credit Mode** | `Unlimited` | `Unlimited` | Mặc định (không dùng đối chứng Credit) |
+| Thuộc tính          | `bench-x86` (Target x86)               | `bench-arm` (Target ARM)                    | `bench-loadgen` (Load Generator)       |
+| :------------------ | :------------------------------------- | :------------------------------------------ | :------------------------------------- |
+| **Instance ID**     | `i-093034d1f131e60e3`                  | `i-0e185a40438c39ac6`                       | `i-0352cc4165d5101be`                  |
+| **Instance Type**   | `t3.small` (2 vCPU, 2 GiB)             | `t4g.small` (2 vCPU, 2 GiB)                 | `t3.medium` (2 vCPU, 4 GiB)            |
+| **Kiến trúc CPU**   | `x86_64` (Intel Xeon, 1 core / 2 SMT)  | `aarch64` (AWS Graviton2, 2 physical cores) | `x86_64`                               |
+| **Private IPv4**    | `172.31.38.242`                        | `172.31.40.168`                             | `172.31.38.82`                         |
+| **EBS Volume**      | `20 GiB gp3` (`vol-0e08e15aae07b0d7f`) | `20 GiB gp3` (`vol-0608ed6495302f311`)      | `20 GiB gp3` (`vol-02cd9c83e0c606564`) |
+| **CPU Credit Mode** | `Unlimited`                            | `Unlimited`                                 | Mặc định (không dùng đối chứng Credit) |
 
 Khi khởi động lại cả 3 máy EC2 đầu Tuần 4 để thực hiện đợt đo bổ sung, nhóm kiểm tra hành vi phục hồi sau chu kỳ `Stop → Start` (minh chứng lưu tại `evidence/week4/infrastructure/ec2-stop-start-verify.txt`):
 
@@ -122,44 +122,52 @@ Kết quả rà soát tổng thể tài nguyên bằng AWS CLI (`evidence/week4/
 
 Để tận dụng hết 2 vCPU trên cả hai instance theo góp ý của Giảng viên mà vẫn giữ tương thích ngược với K4a Tuần 3, nhóm bổ sung bộ script tự động hóa tái lập (`scripts/build_push_v2.sh`, `scripts/run_k4b.sh`, `scripts/run_k1_week4.sh`, `scripts/check_image_links.sh` bên cạnh `scripts/verify_s3.sh`). Image đa kiến trúc `arm-vs-x86-app:v2` được tổng hợp bằng `docker buildx imagetools create` từ hai nhánh native `:v2-amd64` và `:v2-arm64` (`MediaType: application/vnd.docker.distribution.manifest.list.v2+json`, minh chứng tại `evidence/week4/manifest/ecr-manifest-v2-inspect.txt`).
 
-| Kịch bản | Lệnh / Endpoint thực thi | Image | Cấu hình & Số lượt đo | Vị trí dữ liệu lưu trữ |
-| :--- | :--- | :---: | :--- | :--- |
-| **K4a (Tuần 3)** | `job.py --rounds 20 --hash-n 200000 --matrix-size 120` | `:v1` | 1 tiến trình; 1 warm-up (`0`) + 5 lượt chính (`1..5`) | `results/raw/` (giữ nguyên 100%) |
-| **K4b (Tuần 4)** | `job.py --rounds 20 --hash-n 200000 --matrix-size 120 --workers 2 --executor process` | `:v2` | 2 tiến trình; 1 warm-up (`0`) + 5 lượt chính (`1..5`) | `results/raw-k4-2vcpu/` (12 file `0..5` + 2 file gộp `job-x86.json`, `job-arm.json`) |
-| **Đối chứng GIL** | `job.py --rounds 20 --hash-n 200000 --matrix-size 120 --workers 2 --executor thread` | `:v2` | 2 luồng trong cùng 1 tiến trình Python (1 lượt/máy) | `evidence/week4/benchmark/gil-check-thread-*.json` |
-| **Verify 2-vCPU** | `job.py --rounds 60 --hash-n 200000 --matrix-size 120 --workers 2 --executor process` | `:v2` | `docker stats --no-stream k4b-stats` (sau `4s`) | `evidence/week4/benchmark/k4-2vcpu-docker-stats-*.txt` |
-| **K1 Tuần 4** | `/health` qua `scripts/run_k1_week4.sh` từ `bench-loadgen` | `:v1`/`:v2` | Warm-up 60s + 5 lượt × 60s/máy xen kẽ x86 – ARM | `results/retest-w4/K1-20270101T101546Z/` |
+![Kiểm chứng multi-arch manifest :v2 trên Amazon ECR](../evidence/week4/manifest/ecr-manifest-v2-inspect.jpg)
+
+| Kịch bản          | Lệnh / Endpoint thực thi                                                              |    Image    | Cấu hình & Số lượt đo                                 | Vị trí dữ liệu lưu trữ                                                               |
+| :---------------- | :------------------------------------------------------------------------------------ | :---------: | :---------------------------------------------------- | :----------------------------------------------------------------------------------- |
+| **K4a (Tuần 3)**  | `job.py --rounds 20 --hash-n 200000 --matrix-size 120`                                |    `:v1`    | 1 tiến trình; 1 warm-up (`0`) + 5 lượt chính (`1..5`) | `results/raw/` (giữ nguyên 100%)                                                     |
+| **K4b (Tuần 4)**  | `job.py --rounds 20 --hash-n 200000 --matrix-size 120 --workers 2 --executor process` |    `:v2`    | 2 tiến trình; 1 warm-up (`0`) + 5 lượt chính (`1..5`) | `results/raw-k4-2vcpu/` (12 file `0..5` + 2 file gộp `job-x86.json`, `job-arm.json`) |
+| **Đối chứng GIL** | `job.py --rounds 20 --hash-n 200000 --matrix-size 120 --workers 2 --executor thread`  |    `:v2`    | 2 luồng trong cùng 1 tiến trình Python (1 lượt/máy)   | `evidence/week4/benchmark/gil-check-thread-*.json`                                   |
+| **Verify 2-vCPU** | `job.py --rounds 60 --hash-n 200000 --matrix-size 120 --workers 2 --executor process` |    `:v2`    | `docker stats --no-stream k4b-stats` (sau `4s`)       | `evidence/week4/benchmark/k4-2vcpu-docker-stats-*.txt`                               |
+| **K1 Tuần 4**     | `/health` qua `scripts/run_k1_week4.sh` từ `bench-loadgen`                            | `:v1`/`:v2` | Warm-up 60s + 5 lượt × 60s/máy xen kẽ x86 – ARM       | `results/retest-w4/K1-20270101T101546Z/`                                             |
 
 #### a. Bảng tổng hợp K4b (2 vCPU) đối chiếu K4a (1 vCPU) và phép thử GIL
 
 Đối chiếu trực tiếp từ `results/summary/job-summary.md` (K4a) và `results/summary/job-2vcpu-summary.md` (K4b):
 
-| Chế độ thực thi | Kiến trúc (`Instance`) | Mean `total_s` ± SD | CV (%) | Mean `rounds_per_s` | Speedup ($T_{1w}/T_{2w}$) | Hiệu suất song song | Tính đúng đắn (Digest & Checksum) |
-| :--- | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| **K4a (`--workers 1`)** | x86 (`t3.small`) | `5.055 ± 0.025 s` | `0.50%` | `3.956` | `1.00×` | `100.0%` | Khớp chuẩn |
-| **K4a (`--workers 1`)** | ARM (`t4g.small`) | `5.197 ± 0.072 s` | `1.39%` | `3.849` | `1.00×` | `100.0%` | Khớp chuẩn |
-| **K4b (`--workers 2 --executor process`)** | x86 (`t3.small`) | **`5.090 ± 0.050 s`** | `0.98%` | `3.930` | `0.99×` | `49.7%` | Khớp 100% cả 20 vòng × 5 lượt |
-| **K4b (`--workers 2 --executor process`)** | ARM (`t4g.small`) | **`2.722 ± 0.035 s`** | `1.30%` | **`7.350`** | **`1.91×`** | **`95.5%`** | Khớp 100% cả 20 vòng × 5 lượt |
-| **Đối chứng GIL (`--workers 2 --executor thread`)** | x86 (`t3.small`) | `5.214 s` (1 lượt thử) | – | `3.836` | `0.97×` | – | Chậm hơn `process` `2.44%` |
-| **Đối chứng GIL (`--workers 2 --executor thread`)** | ARM (`t4g.small`) | `6.003 s` (1 lượt thử) | – | `3.332` | `0.87×` | – | Chậm hơn `process` **`2.21×`** (tắc GIL rõ) |
+| Chế độ thực thi                                     | Kiến trúc (`Instance`) |    Mean `total_s` ± SD |  CV (%) | Mean `rounds_per_s` | Speedup ($T_{1w}/T_{2w}$) | Hiệu suất song song | Tính đúng đắn (Digest & Checksum)           |
+| :-------------------------------------------------- | :--------------------- | ---------------------: | ------: | ------------------: | ------------------------: | ------------------: | :------------------------------------------ |
+| **K4a (`--workers 1`)**                             | x86 (`t3.small`)       |      `5.055 ± 0.025 s` | `0.50%` |             `3.956` |                   `1.00×` |            `100.0%` | Khớp chuẩn                                  |
+| **K4a (`--workers 1`)**                             | ARM (`t4g.small`)      |      `5.197 ± 0.072 s` | `1.39%` |             `3.849` |                   `1.00×` |            `100.0%` | Khớp chuẩn                                  |
+| **K4b (`--workers 2 --executor process`)**          | x86 (`t3.small`)       |  **`5.090 ± 0.050 s`** | `0.98%` |             `3.930` |                   `0.99×` |             `49.7%` | Khớp 100% cả 20 vòng × 5 lượt               |
+| **K4b (`--workers 2 --executor process`)**          | ARM (`t4g.small`)      |  **`2.722 ± 0.035 s`** | `1.30%` |         **`7.350`** |               **`1.91×`** |         **`95.5%`** | Khớp 100% cả 20 vòng × 5 lượt               |
+| **Đối chứng GIL (`--workers 2 --executor thread`)** | x86 (`t3.small`)       | `5.214 s` (1 lượt thử) |       – |             `3.836` |                   `0.97×` |                   – | Chậm hơn `process` `2.44%`                  |
+| **Đối chứng GIL (`--workers 2 --executor thread`)** | ARM (`t4g.small`)      | `6.003 s` (1 lượt thử) |       – |             `3.332` |                   `0.87×` |                   – | Chậm hơn `process` **`2.21×`** (tắc GIL rõ) |
 
 #### b. Chi tiết cả 5 lượt chính thức của K4b (`--workers 2 --executor process`) và thông số `docker stats`
 
-| Lượt chính thức | x86 `total_s` (s) | x86 `rounds_per_s` | ARM `total_s` (s) | ARM `rounds_per_s` | Đối chiếu Digest & Checksum |
-| :---: | ---: | ---: | ---: | ---: | :--- |
-| **Lượt 1** | `5.131` | `3.898` | `2.694` | `7.423` | Khớp 100% |
-| **Lượt 2** | `5.059` | `3.953` | `2.703` | `7.400` | Khớp 100% |
-| **Lượt 3** | `5.061` | `3.952` | `2.716` | `7.364` | Khớp 100% |
-| **Lượt 4** | `5.042` | `3.966` | `2.783` | `7.187` | Khớp 100% |
-| **Lượt 5** | `5.155` | `3.880` | `2.712` | `7.376` | Khớp 100% |
+|   Lượt chính thức   |   x86 `total_s` (s) |  x86 `rounds_per_s` |   ARM `total_s` (s) |  ARM `rounds_per_s` | Đối chiếu Digest & Checksum                                                                                                                                  |
+| :-----------------: | ------------------: | ------------------: | ------------------: | ------------------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|     **Lượt 1**      |             `5.131` |             `3.898` |             `2.694` |             `7.423` | Khớp 100%                                                                                                                                                    |
+|     **Lượt 2**      |             `5.059` |             `3.953` |             `2.703` |             `7.400` | Khớp 100%                                                                                                                                                    |
+|     **Lượt 3**      |             `5.061` |             `3.952` |             `2.716` |             `7.364` | Khớp 100%                                                                                                                                                    |
+|     **Lượt 4**      |             `5.042` |             `3.966` |             `2.783` |             `7.187` | Khớp 100%                                                                                                                                                    |
+|     **Lượt 5**      |             `5.155` |             `3.880` |             `2.712` |             `7.376` | Khớp 100%                                                                                                                                                    |
 | **Trung bình ± SD** | **`5.090 ± 0.050`** | **`3.930 ± 0.038`** | **`2.722 ± 0.035`** | **`7.350 ± 0.094`** | `digest = 9253e70acaf75ec291a24487e810d83197c746af1c28e92baef96dc9dd71ffd2`<br>`checksum = e3bf177ce363e4d98b5b08bb4b45bea12dca1d6c7a0412a1e66a9651cda99549` |
 
 Thông số tài nguyên container `k4b-stats` ghi nhận trực tiếp từ `docker stats --no-stream`:
 
-| Kiến trúc (`Instance`) | Container ID | `CPU %` | `MEM USAGE / LIMIT` | `MEM %` | `NET I/O` | `BLOCK I/O` | `PIDS` |
-| :--- | :--- | ---: | :--- | ---: | :--- | :--- | ---: |
-| `x86_64` (`t3.small`) | `f1e5195642c9` | **`198.37%`** | `18.75MiB / 1.865GiB` | `0.98%` | `516B / 0B` | `0B / 0B` | `5` |
-| `aarch64` (`t4g.small`) | `59af949bf470` | **`200.90%`** | `18.46MiB / 1.798GiB` | `1.00%` | `516B / 0B` | `0B / 0B` | `5` |
+| Kiến trúc (`Instance`)  | Container ID   |       `CPU %` | `MEM USAGE / LIMIT`   | `MEM %` | `NET I/O`   | `BLOCK I/O` | `PIDS` |
+| :---------------------- | :------------- | ------------: | :-------------------- | ------: | :---------- | :---------- | -----: |
+| `x86_64` (`t3.small`)   | `f1e5195642c9` | **`198.37%`** | `18.75MiB / 1.865GiB` | `0.98%` | `516B / 0B` | `0B / 0B`   |    `5` |
+| `aarch64` (`t4g.small`) | `59af949bf470` | **`200.90%`** | `18.46MiB / 1.798GiB` | `1.00%` | `516B / 0B` | `0B / 0B`   |    `5` |
+
+![Kết quả chạy 5 lượt K4b 2 vCPU và phép thử đối chứng GIL trên bench-arm](../evidence/week4/benchmark/k4b-arm-runs-and-gil-check.jpg)
+
+![Kiểm chứng docker stats đạt 198.37% CPU trên bench-x86](../evidence/week4/benchmark/k4-2vcpu-docker-stats-x86.jpg)
+
+![Kiểm chứng docker stats đạt 200.90% CPU trên bench-arm](../evidence/week4/benchmark/k4-2vcpu-docker-stats-arm.jpg)
 
 **Giải thích nguyên nhân kỹ thuật từ thực nghiệm:**
 
@@ -172,14 +180,14 @@ Thông số tài nguyên container `k4b-stats` ghi nhận trực tiếp từ `do
 
 Nhóm thực hiện đúng 1 phiên đo kiểm soát K1 ở Tuần 4 từ `bench-loadgen` (`results/retest-w4/K1-20270101T101546Z/`, tổng hợp tại `results/summary-k1-week4/benchmark-summary.md`, không gộp lẫn với hai đợt Tuần 3):
 
-| Đợt đo K1 (`/health`) | Kiến trúc | `req/s` (Mean ± SD) | CV `req/s` | `p50` (ms) | `p95` (ms) | `p99` (ms) | Tổng request thành công | Error rate |
-| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **K1 ban đầu (Tuần 3)** | x86 (`t3.small`) | `1638.816 ± 342.731` | `20.91%` | `5.444` | `27.548` | `36.574` | `492,197` | `0.000%` |
-| **K1 ban đầu (Tuần 3)** | ARM (`t4g.small`) | `2002.348 ± 199.844` | `9.98%` | `4.534` | `26.068` | `35.782` | `601,499` | `0.000%` |
-| **K1 retest (Tuần 3)** | x86 (`t3.small`) | `1087.182 ± 66.944` | `6.16%` | `5.830` | `27.758` | `33.912` | `326,443` | `0.000%` |
-| **K1 retest (Tuần 3)** | ARM (`t4g.small`) | `1159.964 ± 86.933` | `7.49%` | `5.074` | `25.092` | `32.280` | `348,432` | `0.000%` |
-| **K1 kiểm soát (Tuần 4)** | x86 (`t3.small`) | `1503.946 ± 548.343` | `36.46%` | `5.776` | `23.186` | `30.136` | `451,726` | `0.000%` |
-| **K1 kiểm soát (Tuần 4)** | ARM (`t4g.small`) | `1945.241 ± 859.019` | `44.16%` | `4.466` | `20.920` | `28.648` | `584,156` | `0.000%` |
+| Đợt đo K1 (`/health`)     | Kiến trúc         |  `req/s` (Mean ± SD) | CV `req/s` | `p50` (ms) | `p95` (ms) | `p99` (ms) | Tổng request thành công | Error rate |
+| :------------------------ | :---------------- | -------------------: | ---------: | ---------: | ---------: | ---------: | ----------------------: | ---------: |
+| **K1 ban đầu (Tuần 3)**   | x86 (`t3.small`)  | `1638.816 ± 342.731` |   `20.91%` |    `5.444` |   `27.548` |   `36.574` |               `492,197` |   `0.000%` |
+| **K1 ban đầu (Tuần 3)**   | ARM (`t4g.small`) | `2002.348 ± 199.844` |    `9.98%` |    `4.534` |   `26.068` |   `35.782` |               `601,499` |   `0.000%` |
+| **K1 retest (Tuần 3)**    | x86 (`t3.small`)  |  `1087.182 ± 66.944` |    `6.16%` |    `5.830` |   `27.758` |   `33.912` |               `326,443` |   `0.000%` |
+| **K1 retest (Tuần 3)**    | ARM (`t4g.small`) |  `1159.964 ± 86.933` |    `7.49%` |    `5.074` |   `25.092` |   `32.280` |               `348,432` |   `0.000%` |
+| **K1 kiểm soát (Tuần 4)** | x86 (`t3.small`)  | `1503.946 ± 548.343` |   `36.46%` |    `5.776` |   `23.186` |   `30.136` |               `451,726` |   `0.000%` |
+| **K1 kiểm soát (Tuần 4)** | ARM (`t4g.small`) | `1945.241 ± 859.019` |   `44.16%` |    `4.466` |   `20.920` |   `28.648` |               `584,156` |   `0.000%` |
 
 **Quyết định kỹ thuật:** Vì dữ liệu CloudWatch đã chứng minh cả hai máy có trên `106 CPU Credits` và không có tiến trình nền, độ biến thiên `CV > 5%` của `/health` là đặc tính cố hữu của endpoint chỉ trả JSON tĩnh vài chục byte (thời gian xử lý sub-millisecond) chạy dưới mô hình Gunicorn sync worker (`--workers 2 --threads 1`) và chịu ảnh hưởng trực tiếp bởi jitter lập lịch mạng ảo hóa ENA/Nitro trên môi trường shared tenancy. Nhóm không chọn lọc bỏ lượt đo (không cherry-picking) và **chính thức xếp K1 ngoài phạm vi so sánh hiệu năng ổn định `CV < 5%`**, chỉ dùng K1 làm bài kiểm tra baseline kết nối HTTP `0%` lỗi.
 
@@ -189,9 +197,9 @@ Theo tài liệu chuẩn hóa `docs/compatibility-issues.md`, toàn bộ các h�
 
 1. **Tính nhất quán đa kiến trúc (8/8 hạng mục đạt):** Cùng `Dockerfile` trên `python:3.12-slim` build thành công qua `docker buildx` cho `linux/amd64` và `linux/arm64` (cả tag `:v1` và `:v2`); EC2 tự kéo đúng biến thể kiến trúc; đầu ra `/health`, digest SHA-256 của `/hash`, checksum của `/matrix`, kết quả K4a (1 vCPU) và K4b (2 vCPU) khớp tuyệt đối 100% giữa hai kiến trúc; container tự phục hồi sau Stop/Start EC2.
 2. **Ba vấn đề / khác biệt thực tế đã gặp và giải quyết:**
-   - *OCI Manifest Attestation:* BuildKit mặc định sinh thêm các entry `unknown/unknown` (attestation manifest) bên cạnh `linux/amd64` và `linux/arm64` khi inspect trên ECR; cần đọc đúng trường `Platform` để đối chiếu digest thực thi.
-   - *Biên dịch công cụ benchmark native:* Gói `wrk` không có sẵn bản đóng gói đồng nhất trên repository mặc định của Amazon Linux 2023 nên cần biên dịch trực tiếp từ mã nguồn (`gcc`, `make`, `perl`) theo đúng kiến trúc máy chạy.
-   - *Khác biệt mở rộng đa tiến trình (Physical Cores vs SMT & Python GIL):* Cần sử dụng đa tiến trình (`Gunicorn workers` / `ProcessPoolExecutor`) thay vì đa luồng (`threading`) để vượt GIL và khai thác lợi thế 2 nhân vật lý thật trên Graviton2 `t4g.small`.
+   - _OCI Manifest Attestation:_ BuildKit mặc định sinh thêm các entry `unknown/unknown` (attestation manifest) bên cạnh `linux/amd64` và `linux/arm64` khi inspect trên ECR; cần đọc đúng trường `Platform` để đối chiếu digest thực thi.
+   - _Biên dịch công cụ benchmark native:_ Gói `wrk` không có sẵn bản đóng gói đồng nhất trên repository mặc định của Amazon Linux 2023 nên cần biên dịch trực tiếp từ mã nguồn (`gcc`, `make`, `perl`) theo đúng kiến trúc máy chạy.
+   - _Khác biệt mở rộng đa tiến trình (Physical Cores vs SMT & Python GIL):_ Cần sử dụng đa tiến trình (`Gunicorn workers` / `ProcessPoolExecutor`) thay vì đa luồng (`threading`) để vượt GIL và khai thác lợi thế 2 nhân vật lý thật trên Graviton2 `t4g.small`.
 3. **Giới hạn phạm vi:** Dự án chưa kiểm thử các thư viện phụ thuộc mã biên dịch C/C++/Rust hoặc tập lệnh SIMD chuyên biệt (`AVX-512` / `NEON`) ngoài thư viện chuẩn Python và Flask/Gunicorn, nên không suy rộng kết luận tương thích sang các hệ thống native đặc thù chưa đo.
 
 ---
@@ -200,13 +208,13 @@ Theo tài liệu chuẩn hóa `docs/compatibility-issues.md`, toàn bộ các h�
 
 Dựa trên đơn giá On-Demand tại `us-east-1` kết hợp một ổ đĩa `20 GiB EBS gp3` cho mỗi máy đích (`$0.022992/giờ` cho `t3.small` x86 và `$0.018992/giờ` cho `t4g.small` ARM – chi tiết tại [docs/pricing.md](../docs/pricing.md)), bức tranh tổng thể về Hiệu năng – Độ ổn định – Chi phí của toàn bộ đề tài được đúc kết trong bảng sau:
 
-| Kịch bản | Mô hình chạy | Kết quả x86 (`t3.small`) | Kết quả ARM (`t4g.small`) | Chênh lệch Hiệu năng | Chi phí đơn vị x86 | Chi phí đơn vị ARM | Tiết kiệm chi phí trên ARM |
-| :--- | :--- | ---: | ---: | :--- | ---: | ---: | :---: |
-| **K1 (`/health`)** | Gunicorn 2w (`:v1`) | `1503.9 req/s` *(W4, CV 36.5%)* | `1945.2 req/s` *(W4, CV 44.2%)* | Ngoài phạm vi `CV < 5%` (`0%` lỗi) | *Tham khảo* | *Tham khảo* | *Ngoài phạm vi kết luận* |
-| **K2 (`/hash`)** | Gunicorn 2w (`:v1`) | `6.141 req/s` *(CV 0.60%)* | `13.261 req/s` *(CV 0.44%)* | **ARM +115.92%** | `$1.039994 / 1M req` | `$0.397820 / 1M req` | **-61.75%** |
-| **K3 (`/matrix`)** | Gunicorn 2w (`:v1`) | `9.700 req/s` *(CV 0.91%)* | `16.102 req/s` *(CV 0.71%)* | **ARM +65.99%** | `$0.658413 / 1M req` | `$0.327630 / 1M req` | **-50.24%** |
-| **K4a (`job.py` 1w)** | 1 process (`:v1`, 1 vCPU) | `5.055 s/job` *(CV 0.50%)* | `5.197 s/job` *(CV 1.39%)* | **x86 nhanh hơn 2.73%** | `$0.00003228 / job` | `$0.00002742 / job` | **-15.08%** |
-| **K4b (`job.py` 2w)** | 2 processes (`:v2`, 2 vCPU) | `5.090 s/job` *(CV 0.98%)* | **`2.722 s/job`** *(CV 1.30%)* | **ARM nhanh hơn 46.52%** *(+87.02% rounds/s)* | `$0.00003251 / job` | **`$0.00001436 / job`** | **-55.83%** *(và -47.62% so với K4a ARM)* |
+| Kịch bản              | Mô hình chạy                |        Kết quả x86 (`t3.small`) |       Kết quả ARM (`t4g.small`) | Chênh lệch Hiệu năng                          |   Chi phí đơn vị x86 |      Chi phí đơn vị ARM |        Tiết kiệm chi phí trên ARM         |
+| :-------------------- | :-------------------------- | ------------------------------: | ------------------------------: | :-------------------------------------------- | -------------------: | ----------------------: | :---------------------------------------: |
+| **K1 (`/health`)**    | Gunicorn 2w (`:v1`)         | `1503.9 req/s` _(W4, CV 36.5%)_ | `1945.2 req/s` _(W4, CV 44.2%)_ | Ngoài phạm vi `CV < 5%` (`0%` lỗi)            |          _Tham khảo_ |             _Tham khảo_ |         _Ngoài phạm vi kết luận_          |
+| **K2 (`/hash`)**      | Gunicorn 2w (`:v1`)         |      `6.141 req/s` _(CV 0.60%)_ |     `13.261 req/s` _(CV 0.44%)_ | **ARM +115.92%**                              | `$1.039994 / 1M req` |    `$0.397820 / 1M req` |                **-61.75%**                |
+| **K3 (`/matrix`)**    | Gunicorn 2w (`:v1`)         |      `9.700 req/s` _(CV 0.91%)_ |     `16.102 req/s` _(CV 0.71%)_ | **ARM +65.99%**                               | `$0.658413 / 1M req` |    `$0.327630 / 1M req` |                **-50.24%**                |
+| **K4a (`job.py` 1w)** | 1 process (`:v1`, 1 vCPU)   |      `5.055 s/job` _(CV 0.50%)_ |      `5.197 s/job` _(CV 1.39%)_ | **x86 nhanh hơn 2.73%**                       |  `$0.00003228 / job` |     `$0.00002742 / job` |                **-15.08%**                |
+| **K4b (`job.py` 2w)** | 2 processes (`:v2`, 2 vCPU) |      `5.090 s/job` _(CV 0.98%)_ |  **`2.722 s/job`** _(CV 1.30%)_ | **ARM nhanh hơn 46.52%** _(+87.02% rounds/s)_ |  `$0.00003251 / job` | **`$0.00001436 / job`** | **-55.83%** _(và -47.62% so với K4a ARM)_ |
 
 **Kết luận tổng quát của đề tài:**
 
@@ -217,10 +225,10 @@ Dựa trên đơn giá On-Demand tại `us-east-1` kết hợp một ổ đĩa `
 
 ## 6. KHAI BÁO SỬ DỤNG AI
 
-| Thành viên | Công cụ AI đã sử dụng | Mục đích hỗ trợ | Phạm vi tự thực hiện và kiểm chứng của sinh viên |
-| :--- | :--- | :--- | :--- |
-| **Lê Văn Hoàng** (24110218) | ChatGPT, Google Gemini (Antigravity) | Hỗ trợ rà soát kịch bản lệnh AWS CLI (`aws s3 ls`, `aws cloudwatch get-metric-statistics`, `aws ec2 describe-instances`), kiểm tra công thức quy đổi chi phí trong `docs/pricing.md` và chuẩn hóa trình bày báo cáo. | Tự vận hành môi trường AWS Learner Lab, thực thi đồng bộ S3, kiểm chứng phục hồi Stop/Start EC2, thu thập dữ liệu CloudWatch/audit tài nguyên thực tế và kiểm tra chéo toàn bộ số liệu chi phí. |
-| **Võ Đỗ Hoàng Việt** (24110382) | ChatGPT | Hỗ trợ rà soát lệnh Git/PowerShell, cấu trúc đa tiến trình `ProcessPoolExecutor` / `ThreadPoolExecutor` trong `app/job.py`, script tự động hóa và biên tập báo cáo. | Tự build/inspect image multi-arch `:v2` trên AWS, trực tiếp chạy toàn bộ các đợt đo K4b (2 vCPU), phép thử GIL, K1 Tuần 4, kiểm tra log/JSON gốc và xác nhận `check_image_links.sh` 0 lỗi. |
+| Thành viên                      | Công cụ AI đã sử dụng                | Mục đích hỗ trợ                                                                                                                                                                                                      | Phạm vi tự thực hiện và kiểm chứng của sinh viên                                                                                                                                                |
+| :------------------------------ | :----------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Lê Văn Hoàng** (24110218)     | ChatGPT, Google Gemini (Antigravity) | Hỗ trợ rà soát kịch bản lệnh AWS CLI (`aws s3 ls`, `aws cloudwatch get-metric-statistics`, `aws ec2 describe-instances`), kiểm tra công thức quy đổi chi phí trong `docs/pricing.md` và chuẩn hóa trình bày báo cáo. | Tự vận hành môi trường AWS Learner Lab, thực thi đồng bộ S3, kiểm chứng phục hồi Stop/Start EC2, thu thập dữ liệu CloudWatch/audit tài nguyên thực tế và kiểm tra chéo toàn bộ số liệu chi phí. |
+| **Võ Đỗ Hoàng Việt** (24110382) | ChatGPT                              | Hỗ trợ rà soát lệnh Git/PowerShell, cấu trúc đa tiến trình `ProcessPoolExecutor` / `ThreadPoolExecutor` trong `app/job.py`, script tự động hóa và biên tập báo cáo.                                                  | Tự build/inspect image multi-arch `:v2` trên AWS, trực tiếp chạy toàn bộ các đợt đo K4b (2 vCPU), phép thử GIL, K1 Tuần 4, kiểm tra log/JSON gốc và xác nhận `check_image_links.sh` 0 lỗi.      |
 
 **Cam kết trung thực học thuật:** Toàn bộ số liệu benchmark (`K1`–`K4b`), chuỗi hash digest/checksum, thông số `docker stats`, chuỗi dữ liệu CloudWatch, danh sách tệp S3, trạng thái tài nguyên AWS và mã commit Git đều được thu thập trực tiếp từ môi trường thực nghiệm AWS của nhóm và lưu trữ nguyên bản trong repository. Công cụ AI tuyệt đối không tự sinh bất kỳ số liệu thực nghiệm nào.
 
@@ -234,6 +242,6 @@ Dựa trên đơn giá On-Demand tại `us-east-1` kết hợp một ổ đĩa `
 - **Dữ liệu gốc Tuần 3 (bảo toàn 100%):** `results/raw/`, `results/retest/`, `results/summary/benchmark-summary.md`, `results/summary/job-summary.md`
 - **Dữ liệu mở rộng Tuần 4:** `results/raw-k4-2vcpu/`, `results/summary/job-2vcpu-summary.md`, `results/retest-w4/`, `results/summary-k1-week4/`
 - **Minh chứng Tuần 4 (`evidence/week4/`):**
-  - *S3:* `s3/s3-ls-week1.txt`, `s3/s3-ls-week2.txt`, `s3/s3-ls-week3.txt`, `s3/s3-ls-week4.txt`, `s3/s3-ls-all-final.txt`, `s3/s3-console-prefixes.png`
-  - *Hạ tầng & Ngân sách:* `infrastructure/ec2-stop-start-verify.txt`, `infrastructure/aws-resource-audit.txt`, `infrastructure/ec2-stopped-final.txt`, `infrastructure/ec2-3-instances-running.png`, `infrastructure/ec2-stop-start-x86.png`, `infrastructure/ec2-stop-start-arm.png`, `infrastructure/sg-inbound-audit.png`, `infrastructure/budget-end.png`
-  - *Benchmark, Manifest & Verify:* `benchmark/k4-2vcpu-docker-stats-x86.txt`, `benchmark/k4-2vcpu-docker-stats-arm.txt`, `benchmark/cloudwatch-week4-metrics.txt`, `benchmark/k4-2vcpu-cloudwatch-cpu.png`, `manifest/ecr-manifest-v2-inspect.txt`, `verify/check-image-links-output.txt`
+  - _S3:_ `evidence/week4/s3/s3-ls-week1.txt`, `evidence/week4/s3/s3-ls-week2.txt`, `evidence/week4/s3/s3-ls-week3.txt`, `evidence/week4/s3/s3-ls-week4.txt`, `evidence/week4/s3/s3-ls-all-final.txt`, `evidence/week4/s3/s3-console-prefixes.png`
+  - _Hạ tầng & Ngân sách:_ `evidence/week4/infrastructure/ec2-stop-start-verify.txt`, `evidence/week4/infrastructure/aws-resource-audit.txt`, `evidence/week4/infrastructure/ec2-stopped-final.txt`, `evidence/week4/infrastructure/ec2-3-instances-running.png`, `evidence/week4/infrastructure/ec2-stop-start-x86.png`, `evidence/week4/infrastructure/ec2-stop-start-arm.png`, `evidence/week4/infrastructure/sg-inbound-audit.png`, `evidence/week4/infrastructure/budget-end.png`
+  - _Benchmark, Manifest & Verify:_ `evidence/week4/benchmark/k4-2vcpu-docker-stats-x86.txt`, `evidence/week4/benchmark/k4-2vcpu-docker-stats-arm.txt`, `evidence/week4/benchmark/cloudwatch-week4-metrics.txt`, `evidence/week4/benchmark/k4-2vcpu-cloudwatch-cpu.png`, `evidence/week4/manifest/ecr-manifest-v2-inspect.txt`, `evidence/week4/verify/check-image-links-output.txt`
