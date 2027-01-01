@@ -1,0 +1,27 @@
+2027-01-01 12:46:27    9.2 KiB week2/docs/results-week2.md
+2026-12-18 12:43:31  340.3 KiB week2/evidence/ami-arm64.png
+2026-12-18 12:43:31  312.6 KiB week2/evidence/ami-x86.png
+2026-12-18 12:43:31  275.8 KiB week2/evidence/buildx-multiarch-push.png
+2026-12-18 12:43:31  328.6 KiB week2/evidence/cpu-comparison.png
+2026-12-18 12:43:31  332.9 KiB week2/evidence/cpu-credit-balance.png
+2026-12-18 12:43:31  332.6 KiB week2/evidence/cpu-credit-usage.png
+2026-12-18 12:43:31  307.6 KiB week2/evidence/ec2-instance.png
+2026-12-18 12:43:31  262.2 KiB week2/evidence/ecr-image-manifest.png
+2026-12-18 12:43:31  234.6 KiB week2/evidence/ecr-repository.png
+2026-12-18 12:43:31  322.9 KiB week2/evidence/network-in.png
+2026-12-18 12:43:31  334.5 KiB week2/evidence/network-out.png
+2026-12-18 12:43:31  306.5 KiB week2/evidence/security-group.png
+2026-12-18 12:43:31  336.9 KiB week2/evidence/status-check.png
+2026-12-18 12:43:31  294.9 KiB week2/evidence/t3-compute-api.png
+2026-12-18 12:43:31  260.9 KiB week2/evidence/t3-container-health.png
+2026-12-18 12:43:31  268.5 KiB week2/evidence/t3-docker-installed.png
+2026-12-18 12:43:31  183.7 KiB week2/evidence/t3-os-cpu.png
+2026-12-18 12:43:31  288.4 KiB week2/evidence/t4g-compute-api.png
+2026-12-18 12:43:31  293.5 KiB week2/evidence/t4g-container-health.png
+2026-12-18 12:43:31  345.2 KiB week2/evidence/t4g-docker-installed.png
+2026-12-18 12:43:31  261.1 KiB week2/evidence/t4g-os-cpu.png
+2027-01-01 12:46:30   25.6 KiB week2/report/bao-cao-tuan-2.md
+2026-12-18 12:43:24    0 Bytes week2/results/.gitkeep
+
+Total Objects: 24
+   Total Size: 6.1 MiB
