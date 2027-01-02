@@ -38,7 +38,7 @@ aws s3 cp docs/Worklog.md "s3://${BUCKET}/week3/docs/Worklog.md"
 aws s3 cp report/bao-cao-tuan-3.md "s3://${BUCKET}/week3/report/bao-cao-tuan-3.md"
 
 echo "=== 4. Đồng bộ kết quả, tài liệu & báo cáo nghiệm thu Tuần 4 lên prefix week4/ ==="
-aws s3 sync evidence/week4/ "s3://${BUCKET}/week4/evidence/"
+aws s3 sync evidence/week4/ "s3://${BUCKET}/week4/evidence/" --delete
 if [ -d "results/raw-k4-2vcpu" ]; then
   aws s3 sync results/raw-k4-2vcpu/ "s3://${BUCKET}/week4/results/raw-k4-2vcpu/"
 fi

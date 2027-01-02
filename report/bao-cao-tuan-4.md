@@ -8,7 +8,8 @@
 **Region triển khai:** `us-east-1` (US East – N. Virginia)  
 **Thời gian báo cáo:** Tuần 4 (Nghiệm thu cuối kỳ)  
 **Repository:** [levhoang84/arm-vs-x86](https://github.com/levhoang84/arm-vs-x86)  
-**Báo cáo:** `report/bao-cao-tuan-4.md`
+**Báo cáo:** `report/bao-cao-tuan-4.md`  
+**Video Demo nghiệm thu (≤ 10 phút):** [Xem trên Google Drive](https://drive.google.com/file/d/1sjCJUL4wWoBph4wR7_y_jD5Rx7cojwvN/view?usp=sharing)
 
 ---
 
@@ -22,7 +23,7 @@ Tiếp nối điểm mốc cuối Tuần 3 đã được xác nhận (`bd5f246`)
 2. **Mở rộng Processing Job lên đủ 2 vCPU (K4b) và làm rõ bản chất kiến trúc:** Nâng cấp `app/job.py` hỗ trợ chạy song song đa tiến trình (`--workers 2 --executor process`, cùng tùy chọn đối chứng `--executor thread`), phát hành image đa kiến trúc `arm-vs-x86-app:v2` riêng biệt. Thực nghiệm 1 lượt warm-up + 5 lượt chính thức cho thấy container khai thác trọn 2 vCPU (`198.37%` trên x86 và `200.90%` trên ARM theo `docker stats`), digest và checksum khớp tuyệt đối 10/10 lượt. Trên `t4g.small` (2 nhân vật lý Graviton2 thật), thời gian hoàn thành giảm từ `5.197 s` xuống **`2.722 s`** (Speedup `1.91×`), nhanh hơn `t3.small` (`5.090 s`, 1 nhân vật lý / 2 luồng SMT) tới **`46.52%`** và giảm **`55.83%`** chi phí mỗi job.
 3. **Chốt dứt điểm kịch bản K1 (`/health`):** Thực hiện 1 phiên đo kiểm soát chặt trên `bench-loadgen` (warm-up 60 giây, nghỉ giữa các lượt, kiểm tra `CPUCreditBalance > 106 credits` và không có tải nền). Kết quả đạt `0.000%` lỗi HTTP/socket nhưng độ biến thiên vẫn vượt ngưỡng `5%` (`CV = 36.46%` trên x86; `44.16%` trên ARM). Nhóm dừng đo lặp theo quy tắc khoa học và chính thức xếp K1 ngoài phạm vi so sánh hiệu năng – chi phí ổn định `CV < 5%`, chỉ giữ vai trò xác nhận baseline kết nối HTTP.
 4. **Chuẩn hóa báo cáo tương thích ARM và liên kết hình ảnh:** Cập nhật `docs/compatibility-issues.md` chỉ ghi nhận các vấn đề và hành vi thực tế đã kiểm chứng (manifest OCI multi-arch `:v1` & `:v2`, biên dịch native `wrk`, hành vi phục hồi tự động sau Stop/Start EC2, khác biệt GIL `thread` vs `process` và SMT vs Physical Cores); sửa toàn bộ đường dẫn ảnh để `scripts/check_image_links.sh` đạt `0` lỗi.
-5. **Kiểm toán tài nguyên AWS, CloudWatch, Chi phí và Ngân sách:** Xác nhận toàn bộ tài nguyên gắn tag `Project=arm-vs-x86`, Security Group không mở `0.0.0.0/0`, `CPUSurplusCreditsCharged = 0.0` trong suốt đợt đo Tuần 4, và tổng ngân sách AWS Academy Learner Lab tiêu thụ sau 4 tuần chỉ ở mức **`$3.2 / $50`** (`6.4%`).
+5. **Kiểm toán tài nguyên AWS, CloudWatch, Chi phí và Ngân sách:** Xác nhận toàn bộ tài nguyên gắn tag `Project=arm-vs-x86`, Security Group không mở `0.0.0.0/0`, `CPUSurplusCreditsCharged = 0.0` trong suốt đợt đo Tuần 4, và tổng ngân sách AWS Academy Learner Lab tiêu thụ sau 4 tuần chỉ ở mức **`$3.6 / $50`** (`7.2%`).
 6. **Đối chiếu Worklog với lịch sử Git, thực hiện Demo và dừng an toàn tài nguyên:** Cập nhật `docs/Worklog.md` đối chiếu từng mã công việc với mã commit Git thực tế của hai thành viên, hoàn tất Video Demo và thực hiện `stop-instances` toàn bộ 3 máy EC2 sau nghiệm thu.
 
 ---
@@ -84,7 +85,7 @@ Khi khởi động lại cả 3 máy EC2 đầu Tuần 4 để thực hiện đ�
 - **Prefix `week1/`:** 24 objects (`3.8 MiB`) – toàn bộ 14 ảnh minh chứng hạ tầng nền tảng Tuần 1, sơ đồ kiến trúc, bộ tài liệu thiết kế ban đầu, `infra/setup.sh` và `bao-cao-tuan-1.md` (xác nhận tại `evidence/week4/s3/s3-ls-week1.txt`).
 - **Prefix `week2/`:** 24 objects (`6.1 MiB`) – toàn bộ 21 ảnh triển khai container đa kiến trúc Tuần 2, `docs/results-week2.md` và `bao-cao-tuan-2.md` (xác nhận tại `evidence/week4/s3/s3-ls-week2.txt`).
 - **Prefix `week3/`:** 149 objects (`8.0 MiB`) – toàn bộ dữ liệu gốc `results/raw/`, `results/retest/`, bảng tổng hợp `summary/`, `job-x86.json`, `job-arm.json`, toàn bộ thư mục `evidence/week3/`, `benchmark-results.md`, `pricing.md`, `Worklog.md` và `bao-cao-tuan-3.md` (xác nhận tại `evidence/week4/s3/s3-ls-week3.txt`).
-- **Prefix `week4/` và tổng kết toàn bộ bucket:** Đồng bộ toàn bộ kết quả K4b 2 vCPU, K1 retest Tuần 4, minh chứng `evidence/week4/`, bộ tài liệu cập nhật cuối kỳ và `bao-cao-tuan-4.md`, xuất danh sách kiểm chứng cuối cùng tại `evidence/week4/s3/s3-ls-week4.txt` và `evidence/week4/s3/s3-ls-all-final.txt`.
+- **Prefix `week4/` và tổng kết toàn bộ bucket:** Đồng bộ toàn bộ kết quả K4b 2 vCPU, K1 retest Tuần 4, minh chứng `evidence/week4/`, bộ tài liệu cập nhật cuối kỳ và `bao-cao-tuan-4.md`, xuất danh sách kiểm chứng cuối cùng tại `evidence/week4/s3/s3-ls-week4.txt` (76 objects) và `evidence/week4/s3/s3-ls-all-final.txt` (tổng cộng toàn bucket 276 objects, `22.3 MiB`).
 
 ![Cấu trúc các phân vùng lưu trữ theo tuần trên Amazon S3](../evidence/week4/s3/s3-console-prefixes.png)
 
@@ -108,11 +109,13 @@ Kết quả rà soát tổng thể tài nguyên bằng AWS CLI (`evidence/week4/
 - **Quản lý Tag & Lưu trữ khối:** Các tài nguyên dự án (EC2, EBS, Security Group, S3, ECR) được gắn tag `Project=arm-vs-x86`. Hệ thống chỉ duy trì đúng 3 volume EBS `gp3` 20 GiB đang gắn trực tiếp (`in-use`) với 3 EC2, không có volume dư thừa (`available`).
 - **Bảo toàn ECR Multi-arch Images:** Repository `arm-vs-x86-app` lưu giữ nguyên vẹn cả image gốc `:v1` (`sha256:baf881c8...`, push ngày `18/12/2026`) lẫn image mở rộng `:v2` (`sha256:82840008...`, push ngày `01/01/2027`, được đóng gói multi-arch `application/vnd.docker.distribution.manifest.list.v2+json` từ hai bản build native `:v2-amd64` và `:v2-arm64`).
 - **An toàn Security Group:** Cả hai nhóm bảo mật `arm-vs-x86-sg` (`sg-05d322b8d986b1a78`) và `arm-vs-x86-loadgen-sg` (`sg-0015bcceb7ef0ab2b`) hoàn toàn **không có bất kỳ rule nào mở `0.0.0.0/0`**; cổng `8080` chỉ cho phép kết nối nội bộ từ Security Group của máy phát tải và IP `/32` xác thực của hai thành viên, cổng `22` giới hạn theo IP `/32` và Prefix List của EC2 Instance Connect (`pl-0e4bcff02b13bef1e`).
-- **Hiệu quả quản lý ngân sách Learner Lab:** Đối chiếu với thời điểm bắt đầu dự án ngày `10/12/2026` (`Used $0 of $50`), tổng chi phí lũy kế đến cuối Tuần 4 chỉ tiêu tốn **`$3.2 / $50`** (tương đương `6.4%` ngân sách được cấp). Ngay sau khi hoàn tất quay Video Demo nghiệm thu, toàn bộ 3 máy EC2 được dừng an toàn (`stopped`) và ghi nhận minh chứng tại `evidence/week4/infrastructure/ec2-stopped-final.txt`.
+- **Hiệu quả quản lý ngân sách Learner Lab:** Đối chiếu với thời điểm bắt đầu dự án ngày `10/12/2026` (`Used $0 of $50`), tổng chi phí lũy kế đến cuối Tuần 4 chỉ tiêu tốn **`$3.6 / $50`** (tương đương `7.2%` ngân sách được cấp). Ngay sau khi hoàn tất quay Video Demo nghiệm thu, toàn bộ 3 máy EC2 được dừng an toàn (`stopped`) và ghi nhận minh chứng tại `evidence/week4/infrastructure/ec2-stopped-final.txt`.
 
 ![Kiểm toán Inbound Rules của Security Group không mở 0.0.0.0/0](../evidence/week4/infrastructure/sg-inbound-audit.png)
 
-![Ngân sách AWS Academy Learner Lab cuối dự án chỉ sử dụng 3.2 USD trên 50 USD](../evidence/week4/infrastructure/budget-end.png)
+![Ngân sách AWS Academy Learner Lab cuối dự án chỉ sử dụng 3.6 USD trên 50 USD](../evidence/week4/infrastructure/budget-end.png)
+
+![Xác nhận toàn bộ 3 máy EC2 đã dừng an toàn về trạng thái Stopped sau khi quay Video Demo](../evidence/week4/infrastructure/ec2-stopped-final.png)
 
 ---
 
@@ -223,7 +226,24 @@ Dựa trên đơn giá On-Demand tại `us-east-1` kết hợp một ổ đĩa `
 
 ---
 
-## 6. KHAI BÁO SỬ DỤNG AI
+## 6. VIDEO DEMO NGHIỆM THU ĐỀ TÀI (≤ 10 PHÚT)
+
+- **Liên kết Video Demo nghiệm thu:** https://drive.google.com/file/d/1sjCJUL4wWoBph4wR7_y_jD5Rx7cojwvN/view?usp=sharing
+- **Người thực hiện trình bày:** Lê Văn Hoàng (24110218) và Võ Đỗ Hoàng Việt (24110382) trực tiếp thuyết trình và thao tác liền mạch trên môi trường AWS thực tế, gói gọn trong giới hạn `≤ 10 phút` và kết thúc bằng thao tác dừng toàn bộ 3 máy EC2 ngay trên màn hình.
+
+### Cấu trúc các phần chính trong Video Demo
+
+| Phần & Mốc kế hoạch | Người trình bày | Nội dung chính & Thao tác minh chứng trực tiếp trên màn hình |
+| :--- | :--- | :--- |
+| **Phần 1 (`0:00 – 1:00`)**<br>Giới thiệu đề tài & Kiến trúc tổng thể | **Lê Văn Hoàng** | Giới thiệu mục tiêu đề tài và sơ đồ kiến trúc `docs/image/architecture.png`: thiết lập đối chứng công bằng giữa `bench-x86` (`t3.small`, `x86_64`) và `bench-arm` (`t4g.small`, `ARM64` Graviton2) có cùng 2 vCPU, 2 GiB RAM, 20 GiB EBS `gp3`, chế độ CPU Credit `Unlimited` trong cùng Availability Zone `us-east-1a`, tách riêng máy phát tải `bench-loadgen` (`t3.medium`) gửi tải qua mạng nội bộ Private IP. |
+| **Phần 2 (`1:00 – 2:45`)**<br>Hạ tầng AWS, Bảo mật, ECR, S3 & CloudWatch | **Lê Văn Hoàng** | Trình chiếu trực tiếp trên AWS Console 3 máy EC2 đang hoạt động (`Running`, `3/3 checks passed`), xác nhận giữ nguyên Private IP và dịch vụ container tự động phục hồi sau chu kỳ Stop/Start (`RestartPolicy=unless-stopped`); kiểm tra Security Group `arm-vs-x86-sg` không mở `0.0.0.0/0`; đối chiếu Amazon ECR bảo toàn cả hai tag multi-arch `:v1` và `:v2`; kiểm tra cấu trúc đồng bộ 4 tuần (`week1/`–`week4/`) trên Amazon S3 qua `scripts/verify_s3.sh`; trình chiếu biểu đồ CloudWatch xác nhận `CPUCreditBalance > 106 credits` và `CPUSurplusCreditsCharged = 0.0`. |
+| **Phần 3 (`2:45 – 4:45`)**<br>Multi-arch Container & Tính đúng đắn trên hai kiến trúc | **Võ Đỗ Hoàng Việt** | Đối chiếu kết quả `docker buildx imagetools inspect` của image `:v2` chứa đồng thời hai nền tảng `linux/amd64` và `linux/arm64`; chia đôi màn hình hai cửa sổ terminal trực tiếp trên `bench-x86` (`uname -m` → `x86_64`) và `bench-arm` (`uname -m` → `aarch64`), gọi trực tiếp 3 endpoint `/health`, `/hash?n=200000`, `/matrix?size=120` chứng minh cả hai phản hồi HTTP 200 với chuỗi mã băm SHA-256 `digest` (`9253e70a...`) và giá trị `checksum` (`e3bf177c...`) trùng khớp tuyệt đối 100% đến từng ký tự. |
+| **Phần 4 (`4:45 – 6:45`)**<br>Demo trực tiếp Processing Job 1 vCPU vs 2 vCPU, `docker stats` & `wrk` | **Võ Đỗ Hoàng Việt** | Chạy trực tiếp `job.py --rounds 20` trên hai terminal chia đôi để đối chiếu tức thời giữa chế độ đơn luồng `--workers 1` (K4a: cả hai máy mất ~5.1–5.3 giây, x86 nhỉnh hơn nhẹ ~2.7%) và chế độ đa tiến trình `--workers 2 --executor process` vượt Python GIL (K4b: ARM bứt phá giảm còn ~2.6–2.7 giây, tăng tốc `1.91×`, trong khi x86 giữ nguyên ~5.1 giây); lấy mẫu trực tiếp `docker stats --no-stream` xác nhận container trên cả hai máy đều sử dụng xấp xỉ `200%` CPU; chuyển sang `bench-loadgen` chạy thử nghiệm phát tải tự động `wrk` qua Private IP với phân vị độ trễ ổn định và `0%` lỗi. |
+| **Phần 5 (`6:45 – 8:45`)**<br>Tổng kết Hiệu năng, Tương thích ARM, Chi phí & Dừng tài nguyên | **Võ Đỗ Hoàng Việt** *(6:45–7:45)*<br>**Lê Văn Hoàng** *(7:45–8:45)* | • **Việt:** Tổng kết bảng hiệu năng K1–K4b, giải thích bản chất kiến trúc 2 nhân vật lý thật trên Graviton2 `t4g.small` so với 1 nhân vật lý / 2 luồng Hyper-Threading (SMT) trên `t3.small`, xác lập giới hạn phạm vi `CV > 5%` của K1 (`/health`) và tổng hợp 8/8 hạng mục tương thích ARM64 đã kiểm chứng.<br>• **Hoàng:** Tổng kết hiệu quả chi phí từ `docs/pricing.md` (ARM tiết kiệm `61.75%` ở K2, `50.24%` ở K3, `15.08%` ở K4a và `55.83%` mỗi job ở K4b), nêu khuyến nghị lựa chọn kiến trúc theo từng loại tải, đối chiếu tổng ngân sách AWS Learner Lab cuối dự án (`Used $3.6 of $50`) và trực tiếp thực hiện **Stop** toàn bộ 3 máy EC2 trên AWS Console để đóng hạ tầng an toàn. |
+
+---
+
+## 7. KHAI BÁO SỬ DỤNG AI
 
 | Thành viên                      | Công cụ AI đã sử dụng                | Mục đích hỗ trợ                                                                                                                                                                                                      | Phạm vi tự thực hiện và kiểm chứng của sinh viên                                                                                                                                                |
 | :------------------------------ | :----------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -234,8 +254,9 @@ Dựa trên đơn giá On-Demand tại `us-east-1` kết hợp một ổ đĩa `
 
 ---
 
-## 7. DANH MỤC TÀI LIỆU VÀ MINH CHỨNG NGHIỆM THU TRONG REPOSITORY
+## 8. DANH MỤC TÀI LIỆU VÀ MINH CHỨNG NGHIỆM THU TRONG REPOSITORY
 
+- **Video Demo nghiệm thu (≤ 10 phút):** [Google Drive – Video Demo nhóm Hoàng & Việt](https://drive.google.com/file/d/1sjCJUL4wWoBph4wR7_y_jD5Rx7cojwvN/view?usp=sharing)
 - **Báo cáo qua 4 tuần:** [Tuần 1](bao-cao-tuan-1.md) · [Tuần 2](bao-cao-tuan-2.md) · [Tuần 3](bao-cao-tuan-3.md) · [Tuần 4 (Nghiệm thu)](bao-cao-tuan-4.md)
 - **Tài liệu kỹ thuật cốt lõi:** [benchmark-results.md](../docs/benchmark-results.md) · [compatibility-issues.md](../docs/compatibility-issues.md) · [pricing.md](../docs/pricing.md) · [Worklog.md](../docs/Worklog.md)
 - **Mã nguồn & Script tự động:** `app/app.py`, `app/compute.py`, `app/job.py` (hỗ trợ 1–8 workers, `process`/`thread`), `scripts/verify_s3.sh`, `scripts/merge_jobs.py`, `scripts/check_image_links.sh`
@@ -243,5 +264,5 @@ Dựa trên đơn giá On-Demand tại `us-east-1` kết hợp một ổ đĩa `
 - **Dữ liệu mở rộng Tuần 4:** `results/raw-k4-2vcpu/`, `results/summary/job-2vcpu-summary.md`, `results/retest-w4/`, `results/summary-k1-week4/`
 - **Minh chứng Tuần 4 (`evidence/week4/`):**
   - _S3:_ `evidence/week4/s3/s3-ls-week1.txt`, `evidence/week4/s3/s3-ls-week2.txt`, `evidence/week4/s3/s3-ls-week3.txt`, `evidence/week4/s3/s3-ls-week4.txt`, `evidence/week4/s3/s3-ls-all-final.txt`, `evidence/week4/s3/s3-console-prefixes.png`
-  - _Hạ tầng & Ngân sách:_ `evidence/week4/infrastructure/ec2-stop-start-verify.txt`, `evidence/week4/infrastructure/aws-resource-audit.txt`, `evidence/week4/infrastructure/ec2-stopped-final.txt`, `evidence/week4/infrastructure/ec2-3-instances-running.png`, `evidence/week4/infrastructure/ec2-stop-start-x86.png`, `evidence/week4/infrastructure/ec2-stop-start-arm.png`, `evidence/week4/infrastructure/sg-inbound-audit.png`, `evidence/week4/infrastructure/budget-end.png`
+  - _Hạ tầng & Ngân sách:_ `evidence/week4/infrastructure/ec2-stop-start-verify.txt`, `evidence/week4/infrastructure/aws-resource-audit.txt`, `evidence/week4/infrastructure/ec2-stopped-final.txt`, `evidence/week4/infrastructure/ec2-3-instances-running.png`, `evidence/week4/infrastructure/ec2-stop-start-x86.png`, `evidence/week4/infrastructure/ec2-stop-start-arm.png`, `evidence/week4/infrastructure/sg-inbound-audit.png`, `evidence/week4/infrastructure/budget-end.png`, `evidence/week4/infrastructure/ec2-stopped-final.png`
   - _Benchmark, Manifest & Verify:_ `evidence/week4/benchmark/k4-2vcpu-docker-stats-x86.txt`, `evidence/week4/benchmark/k4-2vcpu-docker-stats-arm.txt`, `evidence/week4/benchmark/cloudwatch-week4-metrics.txt`, `evidence/week4/benchmark/k4-2vcpu-cloudwatch-cpu.png`, `evidence/week4/manifest/ecr-manifest-v2-inspect.txt`, `evidence/week4/verify/check-image-links-output.txt`

@@ -116,6 +116,7 @@ python3 scripts/merge_jobs.py results/raw     # K4, ghi vào results/raw/
 - Benchmark: [benchmark-plan](docs/benchmark-plan.md), [benchmark-results](docs/benchmark-results.md), [pricing](docs/pricing.md)
 - Tiến độ: [Worklog](docs/Worklog.md), [kết quả tuần 2](docs/results-week2.md)
 - Báo cáo: [tuần 1](report/bao-cao-tuan-1.md), [tuần 2](report/bao-cao-tuan-2.md), [tuần 3](report/bao-cao-tuan-3.md), [tuần 4 – nghiệm thu](report/bao-cao-tuan-4.md)
+- Video Demo nghiệm thu (≤ 10 phút): [Xem trên Google Drive](https://drive.google.com/file/d/1sjCJUL4wWoBph4wR7_y_jD5Rx7cojwvN/view?usp=sharing)
 
 ## Bảo mật và vận hành
 
